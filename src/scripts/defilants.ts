@@ -1,7 +1,8 @@
 // Défilants : trois façons de feuilleter une série d'œuvres.
 //
-// - « courbe » (logos) : la rangée se bombe vers l'extérieur, comme un écran
-//   convexe ; la carte au centre fait face, les autres fuient vers les bords.
+// - « courbe » (logos) : la rangée se creuse comme un écran incurvé ; les
+//   cartes du centre reculent, celles des bords avancent ; la carte survolée
+//   (au doigt : celle du centre) revient à plat, à sa taille normale.
 // - « rayon » (packaging) : un rayon de produits à la même hauteur ; chaque
 //   produit s'incline sous le pointeur.
 // - « pile » (affiches) : un paquet d'affiches ; on chasse celle du dessus
@@ -145,20 +146,66 @@ function rangee(d: Defilant, alignement: 'center' | 'start', effet?: () => void)
   mettreAJour();
 }
 
-/** Écran incurvé : chaque carte tourne et recule selon sa distance au centre. */
+/**
+ * Écran incurvé vers l'intérieur : on regarde la rangée depuis le creux d'un
+ * cylindre. Les cartes du centre reculent (plus petites), celles des bords
+ * avancent et se tournent vers le centre. La carte survolée (ou, au doigt,
+ * celle du centre) revient à plat, à sa taille normale.
+ */
 function courbe(d: Defilant) {
   const { piste, cartes } = d;
+  const PERSPECTIVE = 1000;
+  const PROFONDEUR = 380;
+  const AVANCEE = 110;
+  let survolee: HTMLElement | null = null;
+
+  // Une seule perspective pour toute la rangée, son point de fuite suivant le
+  // centre de la zone visible : les cartes du fond se resserrent vers lui.
+  piste.style.perspective = `${PERSPECTIVE}px`;
+
   const courber = () => {
     const centre = piste.scrollLeft + piste.clientWidth / 2;
+    piste.style.perspectiveOrigin = `${piste.clientWidth / 2}px 50%`;
     const demiLargeur = piste.clientWidth / 2;
+    let auCentre = cartes[0];
     cartes.forEach((carte) => {
-      const ecart = (carte.offsetLeft + carte.offsetWidth / 2 - centre) / demiLargeur;
-      const e = Math.max(-1.5, Math.min(1.5, ecart));
-      const a = Math.abs(e);
-      carte.style.transform = `perspective(1100px) translateZ(${(-a * 160).toFixed(1)}px) rotateY(${(e * 34).toFixed(2)}deg)`;
-      carte.style.opacity = String(1 - Math.min(a, 1.2) * 0.35);
+      const ecart = carte.offsetLeft + carte.offsetWidth / 2 - centre;
+      if (Math.abs(ecart) < Math.abs(auCentre.offsetLeft + auCentre.offsetWidth / 2 - centre)) auCentre = carte;
+      carte.dataset.ecart = String(ecart);
+    });
+    const active = survol ? survolee : auCentre;
+    cartes.forEach((carte) => {
+      const ecart = Number(carte.dataset.ecart);
+      if (carte === active) {
+        carte.style.transform = 'none';
+        carte.style.zIndex = '20';
+        return;
+      }
+      const e = Math.max(-1.3, Math.min(1.3, ecart / demiLargeur));
+      // Centre au fond, bords en avant : la rangée se creuse comme un écran incurvé.
+      const z = -PROFONDEUR * Math.max(0, 1 - e * e) + AVANCEE * Math.min(1, e * e);
+      carte.style.transform = `translateZ(${z.toFixed(1)}px) rotateY(${(-e * 38).toFixed(2)}deg)`;
+      carte.style.zIndex = String(10 - Math.round(Math.abs(e) * 5));
     });
   };
+
+  if (!reduit && survol) {
+    cartes.forEach((carte) => {
+      carte.addEventListener('pointerenter', () => {
+        if (piste.classList.contains('est-saisie')) return;
+        survolee = carte;
+        courber();
+      });
+      carte.addEventListener('pointerleave', () => {
+        if (survolee === carte) survolee = null;
+        courber();
+      });
+      carte.addEventListener('focusin', () => {
+        survolee = carte;
+        courber();
+      });
+    });
+  }
   rangee(d, 'center', reduit ? undefined : courber);
 }
 

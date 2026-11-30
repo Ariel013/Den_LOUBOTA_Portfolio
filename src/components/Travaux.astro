@@ -68,7 +68,7 @@ const ajustementFlyer = (projet: Projet) => (Math.abs(rapport(projet.image) - 0.
                 <ul class="defilant-piste" data-piste>
                   {section.projets.map((projet, i) => (
                     <li class="defilant-carte" data-carte>
-                      <Oeuvre {...commun} projet={projet} numero={i + 1} {...cadreLogo(projet)} sizes="(min-width: 64rem) 26rem, (min-width: 48rem) 42vw, 78vw" />
+                      <Oeuvre {...commun} projet={projet} numero={i + 1} {...cadreLogo(projet)} sizes="(min-width: 40rem) 17rem, 56vw" />
                     </li>
                   ))}
                   {section.note && (

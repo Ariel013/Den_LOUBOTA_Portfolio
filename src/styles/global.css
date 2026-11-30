@@ -177,9 +177,9 @@
     user-select: none;
   }
 
-  /* Logos : cartes de même taille, centrées ; l'écran se courbe (JS). */
+  /* Logos : cartes de même taille, centrées ; l'écran se creuse (JS). */
   [data-defilant='courbe'] {
-    --carte: min(78vw, 26rem);
+    --carte: min(56vw, 17rem);
   }
 
   /* La première et la dernière carte peuvent venir au centre. */
@@ -189,9 +189,15 @@
 
   [data-defilant='courbe'] .defilant-carte {
     width: var(--carte);
+    position: relative;
     scroll-snap-align: center;
     transform-origin: 50% 50%;
+    transition: transform 0.45s var(--ease-sortie);
     will-change: transform;
+  }
+
+  [data-defilant='courbe'] .defilant-piste {
+    gap: 0.75rem;
   }
 
   /* Packaging : un rayon, tous les produits à la même hauteur. */
