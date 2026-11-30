@@ -22,7 +22,7 @@ Vercel au build (balises canoniques, plan du site) ; rien à renseigner.
 | Service | Usage | Statut |
 |---|---|---|
 | Dépôt distant (GitHub) | Source du déploiement Vercel | créé, `main` `staging` `dev` poussées (2026-11-30) |
-| Vercel | Hébergement statique | projet créé et relié ; premier déploiement non constaté (2026-11-30) |
+| Vercel | Hébergement statique | relié ; Kevin voit le site en ligne, adresse publique non relevée, v0.8 poussée (2026-11-30) |
 
 ## 3. Migrations à appliquer
 
