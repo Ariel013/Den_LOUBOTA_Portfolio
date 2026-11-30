@@ -36,9 +36,12 @@ outils en anglais (`props`, `sizes`, `srcset`).
   affiches, flyers), piste `data-piste`, cartes `data-carte`, commandes `Commandes.astro`.
   Sans JS : rangée à défilement natif ; avec réduction des animations : commandes
   sans effet. Deux séries voisines ne partagent pas le même comportement.
-- Relief 3D des pièces maîtresses : `data-relief="amplitude"` sur le bloc,
-  `data-profondeur="z"` sur ses couches, `data-reflet` pour la lumière
-  (`src/scripts/relief.ts`). Réservé à l'essentiel : portrait, projet à l'honneur.
+- Relief 3D, une seule grammaire (`RELIEF` dans `src/scripts/relief.ts`) :
+  toute carte porte `data-carte3d` (inclinaison vers le pointeur, levée, ombre
+  opposée, reflet) et entre avec `data-revele="carte"` (elle se lève depuis la
+  profondeur, comme les œuvres). Pièces maîtresses : `data-relief="amplitude"`,
+  couches `data-profondeur="z"`. Une nouvelle carte sans ces attributs casse
+  l'homogénéité.
 - Classes posées par le `<head>` : `.defilants` (JS actif) et `.relief3d`
   (animations permises) ; toute disposition JS se décrit en CSS sous ces
   classes pour être en place au premier rendu (pas de saut de mise en page).

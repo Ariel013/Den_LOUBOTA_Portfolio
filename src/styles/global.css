@@ -286,12 +286,6 @@
     width: min(78vw, 19rem);
   }
 
-  [data-defilant='rayon'] .vignette {
-    transition:
-      transform 0.5s var(--ease-sortie),
-      box-shadow 0.5s var(--ease-sortie);
-  }
-
   @media (min-width: 48rem) {
     [data-defilant='rayon'] {
       --h: 21rem;
@@ -373,11 +367,11 @@
   opacity: 0;
 }
 
-/* Reflet de lumière sur une pièce en relief (position suivie par relief.ts). */
+/* Reflet de lumière d'une carte ou d'une pièce en relief (suivi par relief.ts). */
 .reflet {
   position: absolute;
   inset: 0;
-  border-radius: 1rem;
+  border-radius: inherit;
   background: radial-gradient(circle at var(--rx, 50%) var(--ry, 30%), rgb(255 248 235 / 0.32), transparent 55%);
   mix-blend-mode: soft-light;
   opacity: 0;
