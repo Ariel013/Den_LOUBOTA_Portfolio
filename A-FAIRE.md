@@ -21,8 +21,8 @@ Vercel au build (balises canoniques, plan du site) ; rien à renseigner.
 
 | Service | Usage | Statut |
 |---|---|---|
-| Dépôt distant (GitHub) | Source du déploiement Vercel | à créer (2026-11-30) |
-| Vercel | Hébergement statique | projet à créer et relier au dépôt (2026-11-30) |
+| Dépôt distant (GitHub) | Source du déploiement Vercel | créé, `main` `staging` `dev` poussées (2026-11-30) |
+| Vercel | Hébergement statique | projet créé et relié ; premier déploiement non constaté (2026-11-30) |
 
 ## 3. Migrations à appliquer
 
@@ -30,13 +30,20 @@ Sans objet (pas de base de données).
 
 ## 4. Décisions en attente
 
+Tranché par Den le 2026-11-30 : pas de réseaux sociaux ; CV publié ; visuels
+hors PDF ajoutés sauf Cathia Jewelry, Karisma Boutique et les variantes
+Manolys ; le signe Moz Art sert d'icône et de favicon ; les 5 pays sont le
+Congo, le Bénin, le Ghana, le Burkina Faso et la Côte d'Ivoire ; Den est en
+freelance ; UKWC Nubian Edition : 2025 et 2026. « AK2S Stage x Brincadeira 2A »
+non ajouté : quasi identique à l'affiche Brincadeira déjà publiée.
+
 | Question | Qui tranche | Échéance | Impact si non tranché |
 |---|---|---|---|
-| Visuels du dossier absents du PDF (Cathia Jewelry, Karisma, Art Fashion, charte Remedy, savons, karité, cannelle, flyers AK2S, UKWC 2027) : on les ajoute ? | Den, via Kevin | prochaine session | le site reste à la sélection du PDF |
-| Liens Instagram / Behance / LinkedIn | Den | prochaine session | pas de liens réseaux (le champ existe, vide) |
-| CV téléchargeable (PDF) ? | Den | — | pas de bouton CV |
+| CV publié (`public/den-loubota-cv.jpg`) : il porte « Portfolio : lien Behance / xxxx », un profil tourné vers une candidature en école, les notes du bac et le quartier. Version client à fournir ? | Den | avant mise en ligne | un CV inachevé téléchargeable par les clients |
 | Relecture des textes anglais (rédigés par l'agent) | Den ou Kevin | avant mise en ligne | anglais non validé en ligne |
-| « 5 pays » et « 20+ entreprises » : chiffres du PDF repris tels quels | Den | avant mise en ligne | chiffres non vérifiés |
+| « 20+ entreprises » : chiffre du PDF repris tel quel | Den | avant mise en ligne | chiffre non vérifié |
+| Début du freelance écrit « depuis nov. 2026 » (déduit de la fin de mission E-Business) | Den | avant mise en ligne | date approximative |
+| UKWC Nubian Edition « éditions 2025 et 2026 » : l'affiche ne porte qu'une date, 14-19 juillet | Den | avant mise en ligne | légende à corriger si une seule édition |
 | Nom de domaine personnel | Den | — | adresse `*.vercel.app` |
 
 ## 5. Ops et sauvegardes
