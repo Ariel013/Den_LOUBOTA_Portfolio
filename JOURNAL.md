@@ -20,17 +20,38 @@ Carte des documents : `CLAUDE.md` (règles), `A-FAIRE.md` (hors code),
 
 *(Mis à jour le 2026-11-30.)*
 
-- **Version en prod** : aucune constatée. Dépôt GitHub créé, projet Vercel
-  relié par Kevin ; premier déploiement pas encore vu.
-- **État des branches** : `main` = `staging` = amorce (poussées). `dev` : + carrousel
-  des logos (non poussé). `feat/retours-client` : réponses de Den (en attente de commit).
-- **Recette au 2026-11-30** : `astro check` 0 erreur, build vert, captures à 375,
-  768 et 1440 px (FR et EN) des sections modifiées. Pas de test automatisé.
-- **Prochaine action** : valider le commit des retours client, pousser `dev`,
-  vérifier l'aperçu Vercel sur un vrai téléphone, puis remonter vers `main`.
-- **En attente côté utilisateur** : voir `A-FAIRE.md` §4 (CV à finaliser en tête).
+- **Version en prod** : `v0.8` poussée sur `main` le 2026-11-30 (tags v0.1 à
+  v0.8). **Non vérifié** : que Vercel l'ait construite et servie ; l'adresse
+  publique n'a jamais été relevée. Kevin a dit voir le site en ligne, sans URL.
+- **État des branches** : `main` = `staging` = `dev` (à jour avec GitHub).
+- **Recette au 2026-11-30** (mesurée, Chromium et Firefox, simulations) :
+  `astro check` 0 erreur, build vert ; largeur de page 375 px exactement à
+  375 px (au chargement et après défilement) ; CLS 0 mobile, 0,002 bureau ;
+  premier écran mobile 182 Ko ; axe : 6 contrastes restants, tous sur des
+  chiffres décoratifs masqués aux lecteurs d'écran. **Jamais vu** : Safari,
+  vrai iPhone, vrai pavé tactile.
+- **Prochaine action** : test sur un vrai iPhone (anneau 3D, vitrine, pile,
+  éventail, largeur de page), puis relever l'adresse de production.
+- **En attente côté utilisateur** : CV publié encore inachevé (« lien Behance /
+  xxxx ») ; décision WebGL (souhait de Den, recommandation : non) ; voir
+  `A-FAIRE.md` §4.
 
 ## 📓 Journal des sessions (plus récent en haut)
+
+### 2026-11-30 (après clôture) — Logiciels en univers
+Demande de Kevin : les logiciels comme des étoiles qui gravitent autour d'un
+globe, reliées par des lignes. Globe or au signe Moz Art (méridiens animés en
+SVG), deux orbites inclinées, astres qui passent devant et derrière le globe,
+constellation et rayons recalculés à chaque image ; l'astre survolé s'arrête
+et s'allume. Géométrie commune au rendu et à l'animation (`src/lib/univers.ts`) :
+sans JS ou avec réduction des animations, l'univers est complet et immobile.
+Lecteurs d'écran : une liste « Logiciels » de sept noms.
+
+### 2026-11-30 (clôture) — Capitalisation
+Trois leçons montées au coffre (disposition JS dès le premier rendu, clip-path
+d'animation, largeur de page au chargement) et huitième occurrence de
+`pkill -f` qui tue sa propre commande (six fois dans la session). Huit versions
+mises en ligne en une journée sans test sur vrai téléphone : à ne pas refaire.
 
 ### 2026-11-30 (nuit, retours mobile) — Services, vitrine, processus, chiffres
 Mobile : services en grille 2 × 3 (cartes compactes) ; vitrine du packaging
@@ -104,12 +125,14 @@ Les titres qui glissent élargissaient la page à 404 px sur un écran de 375 :
 le téléphone dézoome alors tout le site. L'audit mesurait après défilement et
 ne l'avait pas vu. Règle : vérifier `scrollWidth` au chargement ET après
 défilement ; toute section rogne son dépassement horizontal (`overflow-x: clip`).
+Coffre : `brain/10-lecons/la-largeur-de-page-se-mesure-au-chargement-et-apres-defilement.md`.
 
 ### Un clip-path laissé en place rogne l'ombre en carré (2026-11-30)
 Le portrait de l'accueil montrait des coins gris carrés sous ses angles arrondis.
 Cause : l'animation d'ouverture finissait sur un clip-path conservé ; l'ombre
 portée était découpée par lui. Règle : un clip-path d'animation est retiré à la
 fin (clearProps) ; l'arrondi reste porté par border-radius + overflow.
+Coffre : `brain/10-lecons/un-clip-path-d-animation-se-retire-a-la-fin.md`.
 
 ### Un script qui change la mise en page passe avant celui qui la mesure (2026-11-30)
 Les flyers en éventail restaient invisibles au défilement.
@@ -117,6 +140,7 @@ Cause : le module des défilants transformait les rangées en pile et en éventa
 après que les animations avaient mesuré leurs points de déclenchement.
 Règle : charger tout module qui modifie la mise en page avant celui des
 animations au défilement ; tester en défilant à la molette, pas par saut direct.
+Coffre : `brain/10-lecons/une-disposition-posee-par-script-existe-des-le-premier-rendu.md`.
 
 ### Un fond flouté rend le panneau fixe prisonnier de son parent (2026-11-30)
 Le menu mobile s'ouvrait (bouton en croix) mais restait invisible.
