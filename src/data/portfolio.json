@@ -41,8 +41,8 @@
         "en": "Den Loubota · Graphic & Digital Designer in Cotonou"
       },
       "description": {
-        "fr": "Portfolio de Den Loubota, graphiste depuis 2016 : identités visuelles, logos, packaging, affiches et visuels événementiels pour des marques au Bénin, au Ghana et en Afrique de l'Ouest.",
-        "en": "Portfolio of Den Loubota, graphic designer since 2016: visual identities, logos, packaging, posters and event visuals for brands in Benin, Ghana and West Africa."
+        "fr": "Portfolio de Den Loubota, graphiste depuis 2016 : identités visuelles, logos, packaging, affiches et visuels événementiels pour des marques au Congo, au Bénin, au Ghana, au Burkina Faso et en Côte d'Ivoire.",
+        "en": "Portfolio of Den Loubota, graphic designer since 2016: visual identities, logos, packaging, posters and event visuals for brands in Congo, Benin, Ghana, Burkina Faso and Côte d'Ivoire."
       }
     }
   },
@@ -55,7 +55,7 @@
       "fr": "Cotonou, Bénin",
       "en": "Cotonou, Benin"
     },
-    "reseaux": []
+    "cv": "/den-loubota-cv.jpg"
   },
   "atouts": [
     {
@@ -324,6 +324,22 @@
   "experiences": [
     {
       "periode": {
+        "fr": "Depuis nov. 2026",
+        "en": "Since Nov 2026"
+      },
+      "poste": {
+        "fr": "Graphiste indépendant",
+        "en": "Independent graphic designer"
+      },
+      "entreprise": "Freelance",
+      "ville": "Cotonou",
+      "description": {
+        "fr": "Identités visuelles, packaging, affiches et visuels sociaux pour des clients au Congo, au Bénin, au Ghana, au Burkina Faso et en Côte d'Ivoire.",
+        "en": "Visual identities, packaging, posters and social visuals for clients in Congo, Benin, Ghana, Burkina Faso and Côte d'Ivoire."
+      }
+    },
+    {
+      "periode": {
         "fr": "Janv. 2025 – oct. 2026",
         "en": "Jan 2025 – Oct 2026"
       },
@@ -377,15 +393,15 @@
       "en": "Now showing"
     },
     "nom": "United Kizdom World Congress",
-    "edition": "Nubian Edition",
+    "edition": "Nubian Edition · 2025 & 2026",
     "image": "evenements/ukwc-nubian-edition",
     "alt": {
       "fr": "Affiche du United Kizdom World Congress, Nubian Edition : une arche dorée sous un ciel de crépuscule, du 14 au 19 juillet",
       "en": "United Kizdom World Congress poster, Nubian Edition: a golden arch under a dusk sky, 14 to 19 July"
     },
     "description": {
-      "fr": "Affiche principale d'un congrès mondial de kizomba, du 14 au 19 juillet, réparti sur neuf pays : une ambiance de crépuscule doré, du visuel clé à l'information événementielle.",
-      "en": "Main poster for a world kizomba congress, 14 to 19 July, spread across nine countries: a golden-dusk atmosphere, from the key visual to the event information."
+      "fr": "Affiche principale des éditions 2025 et 2026 d'un congrès mondial de kizomba, du 14 au 19 juillet, réparti sur neuf pays : une ambiance de crépuscule doré, du visuel clé à l'information événementielle.",
+      "en": "Main poster for the 2025 and 2026 editions of a world kizomba congress, 14 to 19 July, spread across nine countries: a golden-dusk atmosphere, from the key visual to the event information."
     },
     "role": {
       "fr": "Conception graphique",
@@ -414,8 +430,8 @@
         }
       },
       "intro": {
-        "fr": "Une sélection de quatorze identités pour la restauration, la mode, la beauté, la musique, le voyage, le fitness et la finance, en versions claire, sombre et couleur.",
-        "en": "A selection of fourteen identities for food, fashion, beauty, music, travel, fitness and finance, in light, dark and colour versions."
+        "fr": "Une sélection de quinze identités et une charte graphique pour la restauration, la mode, la beauté, la musique, le voyage, le fitness et la finance, en versions claire, sombre et couleur.",
+        "en": "A selection of fifteen identities and one set of brand guidelines for food, fashion, beauty, music, travel, fitness and finance, in light, dark and colour versions."
       },
       "disposition": "logos",
       "note": {
@@ -507,6 +523,14 @@
           "image": "logos/remedy-music"
         },
         {
+          "nom": "Remedy Music",
+          "categorie": {
+            "fr": "Charte graphique",
+            "en": "Brand guidelines"
+          },
+          "image": "logos/remedy-music-charte"
+        },
+        {
           "nom": "Massfit",
           "categorie": {
             "fr": "Fitness",
@@ -537,6 +561,14 @@
             "en": "Photography"
           },
           "image": "logos/loyd-eyes"
+        },
+        {
+          "nom": "Art Fashion",
+          "categorie": {
+            "fr": "Prêt-à-porter",
+            "en": "Ready-to-wear"
+          },
+          "image": "logos/art-fashion"
         }
       ]
     },
@@ -553,8 +585,8 @@
         }
       },
       "intro": {
-        "fr": "Emballages et étiquettes pour l'alimentaire et la cosmétique : logo, mise en situation et fiches produits prêtes pour l'impression.",
-        "en": "Packaging and labels for food and cosmetics: logo, mock-ups and print-ready product sheets."
+        "fr": "Emballages et étiquettes pour l'alimentaire, la cosmétique et l'entretien : logo, mise en situation et fiches produits prêtes pour l'impression.",
+        "en": "Packaging and labels for food, cosmetics and household care: logo, mock-ups and print-ready product sheets."
       },
       "disposition": "packaging",
       "encarts": [
@@ -597,6 +629,14 @@
           "image": "packaging/evas-beurre-de-cacao"
         },
         {
+          "nom": "Eva's · Beurre de karité 200 g",
+          "categorie": {
+            "fr": "Étiquette",
+            "en": "Label"
+          },
+          "image": "packaging/evas-beurre-de-karite"
+        },
+        {
           "nom": "Gingembre",
           "categorie": {
             "fr": "Eva's Spices",
@@ -605,12 +645,36 @@
           "image": "packaging/evas-gingembre"
         },
         {
+          "nom": "Cannelle",
+          "categorie": {
+            "fr": "Eva's Spices",
+            "en": "Eva's Spices"
+          },
+          "image": "packaging/evas-cannelle"
+        },
+        {
           "nom": "Huile de clou de girofle",
           "categorie": {
             "fr": "Eva's",
             "en": "Eva's"
           },
           "image": "packaging/evas-huile-clou-de-girofle"
+        },
+        {
+          "nom": "Savon liquide citronnelle",
+          "categorie": {
+            "fr": "Eva's",
+            "en": "Eva's"
+          },
+          "image": "packaging/evas-savon-citronnelle"
+        },
+        {
+          "nom": "Savon liquide fraise",
+          "categorie": {
+            "fr": "Eva's",
+            "en": "Eva's"
+          },
+          "image": "packaging/evas-savon-fraise"
         }
       ]
     },
@@ -675,6 +739,22 @@
             "en": "Party"
           },
           "image": "evenements/brincadeira-la-sociale"
+        },
+        {
+          "nom": "SBKK Afro Awards",
+          "categorie": {
+            "fr": "Nominations",
+            "en": "Nominations"
+          },
+          "image": "evenements/sbkk-afro-awards-nominations"
+        },
+        {
+          "nom": "United Kizdom World Congress 2027",
+          "categorie": {
+            "fr": "Save the date",
+            "en": "Save the date"
+          },
+          "image": "evenements/ukwc-2027"
         }
       ]
     },
@@ -691,8 +771,8 @@
         }
       },
       "intro": {
-        "fr": "Communication événementielle pour des ateliers de danse et des soirées à Abidjan, plus une pochette de mixtape : de la typographie forte et de la couleur.",
-        "en": "Event communication for dance workshops and parties in Abidjan, plus a mixtape cover: bold typography and colour."
+        "fr": "Communication événementielle pour des cours, des ateliers de danse et des soirées à Abidjan, plus une pochette de mixtape : de la typographie forte et de la couleur.",
+        "en": "Event communication for dance classes, workshops and parties in Abidjan, plus a mixtape cover: bold typography and colour."
       },
       "disposition": "flyers",
       "projets": [
@@ -735,6 +815,38 @@
             "en": "Cover art"
           },
           "image": "flyers/tulenkey-mixtape"
+        },
+        {
+          "nom": "Muse en Mouvement · Saison 2026",
+          "categorie": {
+            "fr": "Série d'ateliers · AK2S",
+            "en": "Workshop series · AK2S"
+          },
+          "image": "flyers/muse-en-mouvement-2026"
+        },
+        {
+          "nom": "Cours de kizomba & semba",
+          "categorie": {
+            "fr": "Saison 2026-2027 · AK2S",
+            "en": "2026-2027 season · AK2S"
+          },
+          "image": "flyers/ak2s-saison-2026-2027"
+        },
+        {
+          "nom": "Kizomba Semba · Cours réguliers",
+          "categorie": {
+            "fr": "Programme · AK2S",
+            "en": "Schedule · AK2S"
+          },
+          "image": "flyers/ak2s-cours-reguliers"
+        },
+        {
+          "nom": "Kizomba Semba · Masterclass",
+          "categorie": {
+            "fr": "Programme · AK2S",
+            "en": "Schedule · AK2S"
+          },
+          "image": "flyers/ak2s-masterclass"
         }
       ]
     }
@@ -759,8 +871,8 @@
       ]
     },
     "texte": {
-      "fr": "Basé à Cotonou, je travaille avec des clients au Bénin, au Ghana et en Afrique de l'Ouest.",
-      "en": "Based in Cotonou, I work with clients in Benin, Ghana and across West Africa."
+      "fr": "Graphiste indépendant basé à Cotonou, je travaille avec des clients au Congo, au Bénin, au Ghana, au Burkina Faso et en Côte d'Ivoire.",
+      "en": "A freelance designer based in Cotonou, I work with clients in Congo, Benin, Ghana, Burkina Faso and Côte d'Ivoire."
     },
     "appel": {
       "fr": "Logo, packaging, affiche ou campagne complète : parlons de votre prochain projet.",

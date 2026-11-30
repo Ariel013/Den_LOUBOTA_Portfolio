@@ -20,19 +20,25 @@ Carte des documents : `CLAUDE.md` (règles), `A-FAIRE.md` (hors code),
 
 *(Mis à jour le 2026-11-30.)*
 
-- **Version en prod** : aucune. Pas de projet Vercel relié.
-- **État des branches** : dépôt sans aucun commit ; premier commit proposé,
-  en attente de validation.
-- **Recette au 2026-11-30** : `astro check` 0 erreur, build vert (3 pages),
-  passe visuelle à 1440 et 375 px (sans animation, puis avec), visionneuse
-  testée au clavier, menu mobile testé, page 404 et page anglaise vérifiées.
-  Pas de test automatisé.
-- **Prochaine action** : valider le premier commit, créer `dev` et `staging`,
-  puis relier le dépôt à Vercel et vérifier l'URL servie (critère : les deux
-  langues et une image AVIF répondent depuis l'URL Vercel).
-- **En attente côté utilisateur** : voir `A-FAIRE.md` §4.
+- **Version en prod** : aucune constatée. Dépôt GitHub créé, projet Vercel
+  relié par Kevin ; premier déploiement pas encore vu.
+- **État des branches** : `main` = `staging` = amorce (poussées). `dev` : + carrousel
+  des logos (non poussé). `feat/retours-client` : réponses de Den (en attente de commit).
+- **Recette au 2026-11-30** : `astro check` 0 erreur, build vert, captures à 375,
+  768 et 1440 px (FR et EN) des sections modifiées. Pas de test automatisé.
+- **Prochaine action** : valider le commit des retours client, pousser `dev`,
+  vérifier l'aperçu Vercel sur un vrai téléphone, puis remonter vers `main`.
+- **En attente côté utilisateur** : voir `A-FAIRE.md` §4 (CV à finaliser en tête).
 
 ## 📓 Journal des sessions (plus récent en haut)
+
+### 2026-11-30 (suite) — Retours de Den : contenu complété, grilles pilotées par le format
+Logos en carrousel sur mobile (scroll-snap natif). Réponses de Den intégrées :
+réseaux retirés du schéma, CV téléchargeable, 12 visuels ajoutés, signe Moz Art
+redessiné en vecteur (icône d'en-tête, favicon, icône iOS), cinq pays, freelance,
+années UKWC. Les grilles packaging, affiches et flyers se calculent désormais
+d'après le rapport largeur/hauteur de chaque image : ajouter un projet au JSON
+ne demande plus de retoucher le composant.
 
 ### 2026-11-30 — Amorce et première version : le poids des images décidait de la stack
 Amorce du dépôt (CLAUDE.md, JOURNAL, A-FAIRE, ADR 0001 à 0004, PRODUCT.md,

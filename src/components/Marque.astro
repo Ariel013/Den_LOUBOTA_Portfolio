@@ -1,0 +1,15 @@
+---
+// Signe de Den Loubota (Moz Art) : chevron et plume, redessiné en vecteur
+// d'après « LOGO MOZ ART2.0.jpg ». Prend la couleur du texte (currentColor).
+// Le même tracé sert à public/favicon.svg.
+
+interface Props {
+  class?: string;
+}
+
+const { class: classe } = Astro.props;
+---
+
+<svg viewBox="174 0 681 800" class={classe} aria-hidden="true" focusable="false">
+  <path fill="currentColor" fill-rule="evenodd" d="M174 0H395L514.5 153 634 0H855L742 95H667L514.5 287 362 95H287Z M413 313H456L512.5 371 569 313H612L608 342L606 360L605 378L606 396L609 414L614 432L621 450L632 468L646 490L512.5 800L379 490L393 468L404 450L411 432L416 414L419 396L420 378L419 360L417 342Z M502 775V552.6A41 41 0 1 1 523 552.6V775L512.5 800Z" />
+</svg>

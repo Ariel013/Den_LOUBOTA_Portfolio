@@ -1,7 +1,7 @@
 ---
 import TitreSection from './TitreSection.astro';
 import Oeuvre from './Oeuvre.astro';
-import { contenu, type Langue } from '../lib/contenu';
+import { contenu, rapport, type Langue, type Projet } from '../lib/contenu';
 import { interfaceEn } from '../i18n/interface';
 
 interface Props {
@@ -11,6 +11,51 @@ interface Props {
 const { langue } = Astro.props;
 const t = interfaceEn(langue);
 const { travaux, travauxIntro } = contenu;
+
+// Les grilles se calculent d'après le format réel de chaque visuel : ajouter
+// un projet au JSON ne demande pas de retoucher ce composant.
+const PAYSAGE = 1.3;
+
+/** Packaging : une étiquette en longueur prend une demi-ligne, les autres un tiers. */
+const cadreProduit = (projet: Projet) =>
+  rapport(projet.image) > PAYSAGE
+    ? { class: 'md:col-span-3', cadre: 'aspect-[2/1] bg-creme' }
+    : { class: 'md:col-span-2', cadre: 'aspect-[4/3] bg-creme md:aspect-[4/5]' };
+
+/** Le dernier encart du packaging comble la ligne laissée incomplète. */
+const LARGEUR_ENCART = ['md:col-span-6 md:flex md:items-center md:gap-12 md:[&>p]:mt-0', 'md:col-span-4', 'md:col-span-2'];
+const largeurEncart = (projets: Projet[]) =>
+  LARGEUR_ENCART[projets.slice(1).filter((p) => rapport(p.image) <= PAYSAGE).length % 3];
+
+/** Affiches : deux colonnes équilibrées, chaque affiche va dans la plus courte. */
+function colonnes(projets: Projet[]) {
+  const cols: { projet: Projet; numero: number }[][] = [[], []];
+  const hauteurs = [0, 0];
+  projets.forEach((projet, i) => {
+    const c = hauteurs[0] <= hauteurs[1] ? 0 : 1;
+    cols[c].push({ projet, numero: i + 1 });
+    hauteurs[c] += 1 / rapport(projet.image);
+  });
+  return cols;
+}
+
+/** Flyers : portrait et paysage sur une demi-ligne, carré sur un tiers. */
+function cadreFlyer(projet: Projet) {
+  const r = rapport(projet.image);
+  const [classe, cadre, cible] =
+    r > PAYSAGE
+      ? ['lg:col-span-3', 'aspect-[1.9]', 1.9]
+      : r < 0.92
+        ? ['lg:col-span-3', 'aspect-[6/6.9]', 6 / 6.9]
+        : ['lg:col-span-2', 'aspect-square', 1];
+  // Un écart de plus de 5 % recadrerait du texte : on loge alors le visuel entier.
+  const entier = Math.abs(r - cible) / cible > 0.05;
+  return {
+    class: classe,
+    cadre: entier ? `${cadre} bg-anthracite` : cadre,
+    ajustement: entier ? ('contain' as const) : ('cover' as const),
+  };
+}
 ---
 
 <div id="travaux">
@@ -51,9 +96,9 @@ const { travaux, travauxIntro } = contenu;
             </header>
 
             {section.disposition === 'logos' && (
-              <div class="mt-14 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-8 [&>*]:break-inside-avoid">
+              <div class="carrousel mt-14">
                 {section.projets.map((projet, i) => (
-                  <Oeuvre {...commun} projet={projet} numero={i + 1} sizes="(min-width: 64rem) 25rem, (min-width: 40rem) 45vw, 90vw" />
+                  <Oeuvre {...commun} projet={projet} numero={i + 1} sizes="(min-width: 64rem) 25rem, (min-width: 48rem) 45vw, 82vw" />
                 ))}
                 {section.note && (
                   <div data-revele="bloc" class="rounded-2xl bg-or p-8 text-encre">
@@ -74,12 +119,12 @@ const { travaux, travauxIntro } = contenu;
                   </div>
                 )}
                 {section.projets.slice(1).map((projet, i) => (
-                  <Oeuvre {...commun} projet={projet} numero={i + 2} class="md:col-span-2" cadre="aspect-[4/3] bg-creme md:aspect-[4/5]" ajustement="contain" sizes="(min-width: 48rem) 30vw, 90vw" />
+                  <Oeuvre {...commun} projet={projet} numero={i + 2} {...cadreProduit(projet)} ajustement="contain" sizes="(min-width: 48rem) 45vw, 90vw" />
                 ))}
                 {section.encarts?.[1] && (
-                  <div data-revele="bloc" class="rounded-2xl border border-creme/15 p-8 md:col-span-6 md:flex md:items-center md:gap-12">
+                  <div data-revele="bloc" class:list={['rounded-2xl border border-creme/15 p-8', largeurEncart(section.projets)]}>
                     <h3 class="font-affiche text-3xl leading-tight text-sable uppercase md:shrink-0">{section.encarts[1].titre[langue]}</h3>
-                    <p class="mt-3 max-w-[60ch] text-creme/80 md:mt-0">{section.encarts[1].texte[langue]}</p>
+                    <p class="mt-3 max-w-[60ch] text-creme/80">{section.encarts[1].texte[langue]}</p>
                   </div>
                 )}
               </div>
@@ -88,13 +133,13 @@ const { travaux, travauxIntro } = contenu;
             {section.disposition === 'affiches' && (
               <div class="mt-14 grid gap-x-5 gap-y-10 md:grid-cols-2">
                 <div class="flex flex-col gap-10">
-                  {[0, 3].filter((i) => section.projets[i]).map((i) => (
-                    <Oeuvre {...commun} projet={section.projets[i]} numero={i + 1} sizes="(min-width: 48rem) 45vw, 90vw" />
+                  {colonnes(section.projets)[0].map(({ projet, numero }) => (
+                    <Oeuvre {...commun} projet={projet} numero={numero} sizes="(min-width: 48rem) 45vw, 90vw" />
                   ))}
                 </div>
                 <div class="flex flex-col gap-10">
-                  {[1, 2].filter((i) => section.projets[i]).map((i) => (
-                    <Oeuvre {...commun} projet={section.projets[i]} numero={i + 1} sizes="(min-width: 48rem) 45vw, 90vw" />
+                  {colonnes(section.projets)[1].map(({ projet, numero }) => (
+                    <Oeuvre {...commun} projet={projet} numero={numero} sizes="(min-width: 48rem) 45vw, 90vw" />
                   ))}
                 {section.encarts?.[0] && (
                   <div data-revele="bloc" class="flex flex-1 flex-col justify-center rounded-2xl bg-or p-8 text-encre lg:p-12">
@@ -109,12 +154,13 @@ const { travaux, travauxIntro } = contenu;
 
             {section.disposition === 'flyers' && (
               <div class="mt-14 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
-                {section.projets.slice(0, 2).map((projet, i) => (
-                  <Oeuvre {...commun} projet={projet} numero={i + 1} class="lg:col-span-3" cadre="aspect-[6/6.9]" sizes="(min-width: 64rem) 38rem, (min-width: 40rem) 45vw, 90vw" />
-                ))}
-                {section.projets.slice(2).map((projet, i) => (
-                  <Oeuvre {...commun} projet={projet} numero={i + 3} class="lg:col-span-2" cadre="aspect-square" sizes="(min-width: 64rem) 25rem, (min-width: 40rem) 45vw, 90vw" />
-                ))}
+                {section.projets.map((projet, i) => {
+                  const format = cadreFlyer(projet);
+                  const sizes = format.class === 'lg:col-span-3'
+                    ? '(min-width: 64rem) 38rem, (min-width: 40rem) 45vw, 90vw'
+                    : '(min-width: 64rem) 25rem, (min-width: 40rem) 45vw, 90vw';
+                  return <Oeuvre {...commun} projet={projet} numero={i + 1} {...format} sizes={sizes} />;
+                })}
               </div>
             )}
           </div>

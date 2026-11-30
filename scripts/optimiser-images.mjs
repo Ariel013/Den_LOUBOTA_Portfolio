@@ -40,22 +40,30 @@ const CORRESPONDANCES = [
   ['LOGO/DELAS SM.jpg', 'logos/delas-smoked-meat.webp'],
   ['LOGO/marielle2.jpg', 'logos/african-youth-mentorship.webp'],
   ['LOGO/REMEDY.png', 'logos/remedy-music.webp'],
+  ['LOGO/BRAND GUIDELINE TEMPLATE.jpg', 'logos/remedy-music-charte.webp'],
   ['LOGO/MAASFIT.jpg', 'logos/massfit.webp'],
   ['LOGO/MANOLYS COSMETICS.jpg', 'logos/manolys-cosmetics.webp'],
   ['LOGO/Murielle YEELEN 1.jpg', 'logos/yeelen.webp'],
   ['LOGO/loydeyes.jpg', 'logos/loyd-eyes.webp'],
+  ['LOGO/ART FASHION.jpg', 'logos/art-fashion.webp'],
 
   // Packaging et étiquettes (page 4)
   ['BRAND/Wanga Cheese Packaging horizontal 2.jpg', 'packaging/wanga-cheese-emballage.webp'],
   ['BRAND/EVAS LABELS 100G BEURRE DE CACAO.jpg', 'packaging/evas-beurre-de-cacao.webp'],
   ['BRAND/GINGEMBRE 100G.jpg', 'packaging/evas-gingembre.webp'],
   ['BRAND/HUILE DE CLOU DE GIROFLE.jpg', 'packaging/evas-huile-clou-de-girofle.webp'],
+  ['BRAND/BEURRE KARITE 200G.jpg', 'packaging/evas-beurre-de-karite.webp'],
+  ['BRAND/EVAS LABELS CANNELLE.png', 'packaging/evas-cannelle.webp'],
+  ['BRAND/SAVON LIQUIDE CITRONELLE.jpg', 'packaging/evas-savon-citronnelle.webp'],
+  ['BRAND/SAVON LIQUIDE FRAISE.jpg', 'packaging/evas-savon-fraise.webp'],
 
   // Affiches et événements (page 5)
   ['EVENTS/UK WORLD CONGRESS MAIN FLYER.jpg', 'evenements/ukwc-nubian-edition.webp'],
   ['EVENTS/SBK AWARDS.jpg', 'evenements/sbkk-afro-awards.webp', { hauteurUtile: 972 }],
   ['EVENTS/SBKK AWARDS CATEGORY 2.jpg', 'evenements/sbkk-afro-awards-categories.webp', { hauteurUtile: 972 }],
   ['FLYERS/AK2S BRINCADEIRA23.jpg', 'evenements/brincadeira-la-sociale.webp'],
+  ['EVENTS/SBKK AWARDS Nominations.jpg', 'evenements/sbkk-afro-awards-nominations.webp', { hauteurUtile: 972 }],
+  ['EVENTS/UKWC 2027', 'evenements/ukwc-2027.webp'],
 
   // Flyers, soirées et pochette (page 6)
   ['FLYERS/MUSE EN MOUVEMENT.jpg', 'flyers/muse-en-mouvement.webp'],
@@ -63,12 +71,22 @@ const CORRESPONDANCES = [
   ['FLYERS/NOSSA F1.jpg', 'flyers/nossa.webp'],
   ['FLYERS/AK2S STAGE 3.0.jpg', 'flyers/stage-intensif-semba.webp'],
   ['FLYERS/mix new 2.jpg', 'flyers/tulenkey-mixtape.webp'],
+  ['FLYERS/MISE EN MOUVEMENT 2 copy.jpg', 'flyers/muse-en-mouvement-2026.webp'],
+  ['FLYERS/AK2S 2026-2027.jpg', 'flyers/ak2s-saison-2026-2027.webp'],
+  ['FLYERS/AK2S COURS NEW2 UPDATED.jpg', 'flyers/ak2s-cours-reguliers.webp'],
+  ['FLYERS/AK2S MASTERCLASS INFO.jpg', 'flyers/ak2s-masterclass.webp'],
 ];
+
+/**
+ * Fichiers servis tels quels depuis public/ (téléchargements) : JPEG, pas de
+ * variantes. [source relative à docs/sources, cible relative à public/]
+ */
+const TELECHARGEMENTS = [['PICS/CV DEN LOUBOTA CF copy.jpg', 'den-loubota-cv.jpg']];
 
 const ko = (octets) => `${Math.round(octets / 1024)} Ko`;
 
 let manquants = 0;
-for (const [source] of CORRESPONDANCES) {
+for (const [source] of [...CORRESPONDANCES, ...TELECHARGEMENTS]) {
   try {
     await access(join(SOURCES, source));
   } catch {
@@ -102,3 +120,11 @@ for (const [source, cible, options = {}] of CORRESPONDANCES) {
   console.log(`${cible.padEnd(48)} ${ko(t1).padStart(9)} → ${ko(t2).padStart(8)}`);
 }
 console.log(`\n${CORRESPONDANCES.length} images : ${ko(avant)} → ${ko(apres)}`);
+
+for (const [source, cible] of TELECHARGEMENTS) {
+  const entree = join(SOURCES, source);
+  const sortie = join(racine, 'public', cible);
+  // Pas de redimensionnement : le CV doit rester lisible à l'impression.
+  await sharp(entree).rotate().jpeg({ quality: 86, mozjpeg: true }).toFile(sortie);
+  console.log(`public/${cible.padEnd(41)} ${ko((await stat(entree)).size).padStart(9)} → ${ko((await stat(sortie)).size).padStart(8)}`);
+}
