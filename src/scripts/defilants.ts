@@ -4,8 +4,8 @@
 //   au doigt ou à la souris, il file sur son élan puis se cale sur un logo.
 //   Les logos de face reculent, ceux des côtés avancent et s'assombrissent ;
 //   le logo survolé (au doigt : celui de face) vient à plat, en avant.
-// - « rayon » (packaging) : un rayon de produits à la même hauteur, qu'on
-//   tire comme une étagère.
+// - « vitrine » (packaging) : le produit du centre fait face, les autres
+//   pivotent sur le côté et se serrent derrière lui, sur un sol qui reflète.
 // - « pile » (affiches) : un paquet d'affiches ; on chasse celle du dessus
 //   d'un glissement ou d'un bouton, la suivante apparaît.
 // - « eventail » (flyers) : les flyers s'ouvrent en arc comme des cartes en
@@ -76,7 +76,27 @@ function bloquerClicApresGlisse(piste: HTMLElement, aGlisse: () => boolean) {
   );
 }
 
-// --- Rangées défilantes (courbe et rayon) -----------------------------------
+/**
+ * Pavé tactile à deux doigts (ou molette horizontale) : appelle `avancer` avec
+ * le déplacement horizontal, sans voler le défilement vertical de la page.
+ * `fin` est appelé quand le geste s'arrête.
+ */
+function gesteHorizontal(zone: HTMLElement, avancer: (dx: number) => void, fin: () => void) {
+  let attente = 0;
+  zone.addEventListener(
+    'wheel',
+    (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      avancer(e.deltaX);
+      clearTimeout(attente);
+      attente = window.setTimeout(fin, 140);
+    },
+    { passive: false },
+  );
+}
+
+// --- Rangées défilantes (logos sans relief, vitrine) -------------------------
 
 function rangee(d: Defilant, alignement: 'center' | 'start', effet?: () => void) {
   const { piste, cartes } = d;
@@ -314,9 +334,30 @@ function courbe(d: Defilant) {
   else rangee(d, 'center');
 }
 
-/** Rayon : produits à hauteur constante ; leur relief au survol vient de relief.ts. */
-function rayon(d: Defilant) {
-  rangee(d, 'start');
+/**
+ * Vitrine 3D : position calculée d'après le défilement natif, donc le doigt,
+ * le pavé tactile à deux doigts et la molette marchent sans code de plus.
+ * |e| < 1 : la carte tourne progressivement ; au-delà, elle reste de profil
+ * et se serre contre ses voisines.
+ */
+function vitrine(d: Defilant) {
+  const { piste, cartes } = d;
+  const ANGLE = 58;
+  const RECUL = 170;
+  const SERRE = 0.62;
+  const poser = () => {
+    const centre = piste.scrollLeft + piste.clientWidth / 2;
+    const pasCarte = cartes.length > 1 ? cartes[1].offsetLeft - cartes[0].offsetLeft : 1;
+    cartes.forEach((carte) => {
+      const e = (carte.offsetLeft + carte.offsetWidth / 2 - centre) / pasCarte;
+      const a = Math.min(1, Math.abs(e));
+      const signe = Math.sign(e);
+      const serre = Math.abs(e) > 1 ? -signe * (Math.abs(e) - 1) * SERRE * pasCarte : 0;
+      carte.style.transform = `perspective(1200px) translateX(${serre.toFixed(1)}px) translateZ(${(-a * RECUL).toFixed(1)}px) rotateY(${(-signe * a * ANGLE).toFixed(2)}deg)`;
+      carte.style.zIndex = String(100 - Math.round(Math.abs(e) * 10));
+    });
+  };
+  rangee(d, 'center', relief ? poser : undefined);
 }
 
 // --- Pile d'affiches ---------------------------------------------------------
@@ -423,6 +464,23 @@ function pile(d: Defilant) {
     return v;
   });
 
+  // Deux doigts : chaque balayage d'environ 60 px tourne une affiche.
+  let cumul = 0;
+  gesteHorizontal(
+    d.racine,
+    (dx) => {
+      cumul += dx;
+      if (cumul > 60) {
+        cumul = 0;
+        suivante();
+      } else if (cumul < -60) {
+        cumul = 0;
+        precedente();
+      }
+    },
+    () => (cumul = 0),
+  );
+
   if (d.precedent) d.precedent.disabled = false;
   if (d.suivant) d.suivant.disabled = false;
   placer(false);
@@ -520,12 +578,31 @@ function eventail(d: Defilant) {
   window.addEventListener('pointercancel', relacher);
   piste.addEventListener('dragstart', (e) => e.preventDefault());
 
+  // Deux doigts : l'éventail tourne en continu, puis se cale sur la carte la plus proche.
+  let flottant = 0;
+  let enGeste = false;
+  gesteHorizontal(
+    d.racine,
+    (dx) => {
+      if (!enGeste) {
+        enGeste = true;
+        flottant = courant;
+      }
+      flottant = Math.max(-0.4, Math.min(n - 0.6, flottant + dx / PAS));
+      placer(flottant, false);
+    },
+    () => {
+      enGeste = false;
+      aller(Math.round(flottant));
+    },
+  );
+
   placer(0, false);
 }
 
 // --- Démarrage ---------------------------------------------------------------
 
-const comportements = { courbe, rayon, pile, eventail } as const;
+const comportements = { courbe, vitrine, pile, eventail } as const;
 
 document.querySelectorAll<HTMLElement>('[data-defilant]').forEach((racine) => {
   const d = preparer(racine);
