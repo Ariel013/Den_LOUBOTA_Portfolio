@@ -33,17 +33,17 @@ const illustration = contenu.travaux.flatMap((s) => s.projets).find((p) => p.ima
     </div>
     {
       illustration && (
-        <div class="relative min-h-[26rem] overflow-hidden bg-anthracite">
-          <div class="absolute inset-[-10%_0]" data-parallaxe="90">
+        <div class="relative flex items-center justify-center overflow-hidden bg-anthracite px-5 py-14 md:px-10 lg:py-20">
+          <div data-carte3d class="relative w-full max-w-md overflow-hidden rounded-2xl shadow-2xl shadow-encre/40">
             <Picture
               src={image(illustration.image)}
               alt=""
               formats={['avif']}
               fallbackFormat="webp"
               widths={[640, 900, 1280]}
-              sizes="(min-width: 64rem) 45vw, 100vw"
+              sizes="(min-width: 28rem) 28rem, 90vw"
               layout="none"
-              class="h-full w-full object-cover"
+              class="block h-auto w-full"
             />
           </div>
           <span class="absolute top-0 left-0 size-20 bg-or" aria-hidden="true" />
