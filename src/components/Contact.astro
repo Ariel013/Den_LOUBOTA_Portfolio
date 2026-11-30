@@ -1,0 +1,99 @@
+---
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import Mail from '@lucide/astro/icons/mail';
+import Phone from '@lucide/astro/icons/phone';
+import MapPin from '@lucide/astro/icons/map-pin';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import { contenu, type Langue } from '../lib/contenu';
+import { interfaceEn } from '../i18n/interface';
+
+interface Props {
+  langue: Langue;
+}
+
+const { langue } = Astro.props;
+const t = interfaceEn(langue);
+const { contact, disponibilite } = contenu;
+const domaines = disponibilite.domaines[langue];
+const moitie = Math.ceil(domaines.length / 2);
+---
+
+<section id="contact" class="bg-anthracite py-20 text-creme lg:py-28" aria-labelledby="titre-contact">
+  <div class="conteneur">
+    <h2 id="titre-contact" data-revele="titre" class="titre-affiche text-[clamp(3.4rem,1.5rem+8vw,11rem)] text-sable">
+      <span class="fente"><span data-ligne class="block">{t.contactTitre[0]}</span></span>
+      <span class="fente"><span data-ligne class="block text-or">{t.contactTitre[1]}</span></span>
+    </h2>
+
+    <div class="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <p data-revele="bloc" class="max-w-[46ch] text-xl text-creme/85">{disponibilite.appel[langue]}</p>
+        <ul class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-revele="bloc">
+          <li>
+            <a
+              href={`https://wa.me/${contact.whatsapp}`}
+              rel="noopener noreferrer"
+              target="_blank"
+              class="action group flex items-center gap-3 rounded-full bg-or px-6 py-4 font-bold text-encre"
+            >
+              <MessageCircle size={20} aria-hidden="true" />
+              {t.ecrireWhatsapp}
+              <ArrowUpRight size={18} class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </a>
+          </li>
+          <li>
+            <a
+              href={`mailto:${contact.email}`}
+              class="action flex items-center gap-3 rounded-full border border-creme/25 px-6 py-4 font-bold transition-colors hover:border-or hover:text-or-clair"
+            >
+              <Mail size={20} aria-hidden="true" />
+              {t.envoyerEmail}
+            </a>
+          </li>
+        </ul>
+
+        <dl class="mt-12 space-y-4 text-lg" data-revele="bloc">
+          <div class="flex items-center gap-4">
+            <dt><Phone size={20} class="text-or-clair" aria-label={t.appeler} /></dt>
+            <dd><a href={`tel:${contact.telephoneInternational}`} class="lien-souligne">{contact.telephone}</a></dd>
+          </div>
+          <div class="flex items-center gap-4">
+            <dt><Mail size={20} class="text-or-clair" aria-label="E-mail" /></dt>
+            <dd><a href={`mailto:${contact.email}`} class="lien-souligne">{contact.email}</a></dd>
+          </div>
+          <div class="flex items-center gap-4">
+            <dt><MapPin size={20} class="text-or-clair" aria-label={langue === 'fr' ? 'Lieu' : 'Location'} /></dt>
+            <dd>{contact.lieu[langue]}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div data-revele="bloc" class="border-creme/15 lg:border-l lg:pl-20">
+        <p class="etiquette text-or-clair">{disponibilite.surtitre[langue]}</p>
+        <p class="mt-4 font-affiche text-4xl leading-[1.05] text-or uppercase sm:text-6xl">
+          {domaines.slice(0, moitie).join(' · ')}<br />{domaines.slice(moitie).join(' · ')}
+        </p>
+        <p class="mt-6 max-w-[42ch] text-creme/75">{disponibilite.texte[langue]}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lien-souligne {
+    background: linear-gradient(var(--color-or), var(--color-or)) no-repeat left bottom / 100% 1px;
+    transition: background-size 0.4s var(--ease-sortie);
+  }
+  .lien-souligne:hover {
+    background-size: 0 1px;
+  }
+  .action {
+    transition:
+      translate 0.3s var(--ease-sortie),
+      border-color 0.3s,
+      color 0.3s;
+  }
+  .action:hover {
+    translate: 0 -2px;
+  }
+</style>

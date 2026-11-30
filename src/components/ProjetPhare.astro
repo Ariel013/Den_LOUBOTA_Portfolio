@@ -1,0 +1,49 @@
+---
+import TitreSection from './TitreSection.astro';
+import Vignette from './Vignette.astro';
+import { contenu, type Langue } from '../lib/contenu';
+import { interfaceEn } from '../i18n/interface';
+
+interface Props {
+  langue: Langue;
+}
+
+const { langue } = Astro.props;
+const t = interfaceEn(langue);
+const p = contenu.projetPhare;
+---
+
+<section id="projet-phare" class="bg-sable py-20 text-encre lg:py-28" aria-labelledby="titre-projet-phare">
+  <div class="conteneur grid items-center gap-14 lg:grid-cols-[1fr_minmax(0,28rem)] lg:gap-20">
+    <div>
+      <TitreSection id="titre-projet-phare" numero="06" ligne1={t.projetPhareTitre[0]} ligne2={t.projetPhareTitre[1]} />
+      <h3 data-revele="bloc" class="mt-10 font-affiche text-2xl tracking-[0.04em] uppercase sm:text-3xl">
+        {p.nom}<span class="block text-or-texte">{p.edition}</span>
+      </h3>
+      <p data-revele="bloc" class="mt-5 max-w-[56ch] text-lg">{p.description[langue]}</p>
+      <dl data-revele="bloc" class="mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-encre/20 pt-6">
+        <div>
+          <dt class="etiquette text-encre/70">{t.role}</dt>
+          <dd class="mt-1 font-semibold">{p.role[langue]}</dd>
+        </div>
+        <div>
+          <dt class="etiquette text-encre/70">{t.livrable}</dt>
+          <dd class="mt-1 font-semibold">{p.livrable[langue]}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div data-revele="oeuvre" class="relative">
+      <p class="etiquette absolute top-4 left-4 z-10 rounded-full bg-or px-3.5 py-1.5 text-encre">{p.surtitre[langue]}</p>
+      <Vignette
+        langue={langue}
+        chemin={p.image}
+        nom={p.nom}
+        legende={p.edition}
+        groupe="projet-phare"
+        sizes="(min-width: 64rem) 28rem, 90vw"
+        class="aspect-[1018/1440] rounded-2xl shadow-2xl shadow-encre/30"
+      />
+    </div>
+  </div>
+</section>

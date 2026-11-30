@@ -1,0 +1,47 @@
+---
+// Une œuvre dans une grille : image cliquable + légende numérotée.
+import Vignette from './Vignette.astro';
+import type { Langue, Projet } from '../lib/contenu';
+
+interface Props {
+  langue: Langue;
+  projet: Projet;
+  numero: number;
+  groupe: string;
+  sizes: string;
+  sombre?: boolean;
+  /** Classe du cadre de l'image (ratio, hauteur). */
+  cadre?: string;
+  ajustement?: 'cover' | 'contain';
+  class?: string;
+}
+
+const { langue, projet, numero, groupe, sizes, sombre = true, cadre = '', ajustement, class: classe } = Astro.props;
+const categorie = projet.categorie[langue];
+---
+
+<figure data-revele="oeuvre" class:list={['oeuvre', classe]}>
+  <Vignette
+    langue={langue}
+    chemin={projet.image}
+    nom={projet.nom}
+    legende={categorie}
+    groupe={groupe}
+    sizes={sizes}
+    ajustement={ajustement}
+    class:list={[
+      'rounded-2xl ring-1 shadow-xl',
+      sombre ? 'ring-creme/10 shadow-encre/40' : 'ring-anthracite/10 shadow-encre/15',
+      cadre,
+    ]}
+  />
+  <figcaption class="mt-3 flex items-baseline justify-between gap-4 text-sm">
+    <span class="flex items-baseline gap-2.5">
+      <span class:list={['font-affiche tabular-nums', sombre ? 'text-or-clair' : 'text-or-texte']}>
+        {String(numero).padStart(2, '0')}
+      </span>
+      <span class="font-semibold">{projet.nom}</span>
+    </span>
+    <span class:list={['shrink-0 text-right text-xs', sombre ? 'text-gris-clair' : 'text-gris']}>{categorie}</span>
+  </figcaption>
+</figure>

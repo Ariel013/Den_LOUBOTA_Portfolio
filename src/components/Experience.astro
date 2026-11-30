@@ -1,0 +1,53 @@
+---
+import TitreSection from './TitreSection.astro';
+import { contenu, type Langue } from '../lib/contenu';
+import { interfaceEn } from '../i18n/interface';
+
+interface Props {
+  langue: Langue;
+}
+
+const { langue } = Astro.props;
+const t = interfaceEn(langue);
+const annees = contenu.chiffres[0];
+---
+
+<section id="experience" class="py-20 lg:py-28" aria-labelledby="titre-experience">
+  <div class="conteneur grid gap-14 lg:grid-cols-[22rem_1fr] lg:gap-20">
+    <div>
+      <TitreSection id="titre-experience" numero="07" ligne1={t.experienceTitre[0]} ligne2={t.experienceTitre[1]} taille="md" />
+      {
+        annees && (
+          <p data-revele="bloc" class="mt-12 flex items-center gap-4">
+            <span class="font-bloc text-7xl leading-none text-or-texte">
+              {annees.valeur}
+              {annees.suffixe}
+            </span>
+            <span class="etiquette leading-snug">
+              {t.anneesExperience}
+              <span class="mt-1 block text-or-texte normal-case tracking-normal">{t.anneesExperienceLieux}</span>
+            </span>
+          </p>
+        )
+      }
+    </div>
+
+    <ol class="divide-y divide-trait border-y border-trait">
+      {
+        contenu.experiences.map((xp) => (
+          <li data-revele="bloc" class="grid gap-3 py-8 md:grid-cols-[13rem_1fr] md:gap-10">
+            <p class="etiquette pt-1.5 text-or-texte">{xp.periode[langue]}</p>
+            <div>
+              <h3 class="text-xl font-bold">
+                {xp.entreprise}
+                <span class="font-normal text-gris"> · {xp.ville}</span>
+              </h3>
+              <p class="mt-0.5 font-semibold text-anthracite/80">{xp.poste[langue]}</p>
+              <p class="mt-3 max-w-[60ch] text-anthracite/80">{xp.description[langue]}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

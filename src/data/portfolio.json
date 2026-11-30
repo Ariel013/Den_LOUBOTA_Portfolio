@@ -1,0 +1,788 @@
+{
+  "identite": {
+    "nom": "Den Loubota",
+    "signature": {
+      "fr": "Idées. Créées. Visuellement.",
+      "en": "Ideas. Crafted. Visually."
+    },
+    "metier": {
+      "fr": "Graphiste & Designer digital",
+      "en": "Graphic & Digital Designer"
+    },
+    "accroche": {
+      "fr": {
+        "avant": "Du",
+        "mot1": "concept",
+        "milieu": "à la",
+        "mot2": "création"
+      },
+      "en": {
+        "avant": "From",
+        "mot1": "concept",
+        "milieu": "to",
+        "mot2": "creation"
+      }
+    },
+    "ville": {
+      "fr": "Cotonou · Bénin",
+      "en": "Cotonou · Benin"
+    },
+    "annee": "2026",
+    "portrait": {
+      "image": "portrait/den-loubota",
+      "alt": {
+        "fr": "Portrait de Den Loubota, graphiste, sur fond sombre",
+        "en": "Portrait of Den Loubota, graphic designer, on a dark background"
+      }
+    },
+    "seo": {
+      "titre": {
+        "fr": "Den Loubota · Graphiste & Designer digital à Cotonou",
+        "en": "Den Loubota · Graphic & Digital Designer in Cotonou"
+      },
+      "description": {
+        "fr": "Portfolio de Den Loubota, graphiste depuis 2016 : identités visuelles, logos, packaging, affiches et visuels événementiels pour des marques au Bénin, au Ghana et en Afrique de l'Ouest.",
+        "en": "Portfolio of Den Loubota, graphic designer since 2016: visual identities, logos, packaging, posters and event visuals for brands in Benin, Ghana and West Africa."
+      }
+    }
+  },
+  "contact": {
+    "telephone": "+229 01 51 78 14 23",
+    "telephoneInternational": "+2290151781423",
+    "whatsapp": "2290151781423",
+    "email": "denloubs@gmail.com",
+    "lieu": {
+      "fr": "Cotonou, Bénin",
+      "en": "Cotonou, Benin"
+    },
+    "reseaux": []
+  },
+  "atouts": [
+    {
+      "icone": "idee",
+      "libelle": {
+        "fr": "Idées créatives",
+        "en": "Creative ideas"
+      }
+    },
+    {
+      "icone": "plume",
+      "libelle": {
+        "fr": "Design visuel",
+        "en": "Visual design"
+      }
+    },
+    {
+      "icone": "cible",
+      "libelle": {
+        "fr": "Solutions intelligentes",
+        "en": "Smart solutions"
+      }
+    },
+    {
+      "icone": "graphique",
+      "libelle": {
+        "fr": "Résultats concrets",
+        "en": "Tangible results"
+      }
+    }
+  ],
+  "aPropos": {
+    "salut": {
+      "fr": "Bonjour",
+      "en": "Hello"
+    },
+    "paragraphes": [
+      {
+        "fr": "Graphiste passionné depuis 2016, j'ai conçu pendant dix ans des identités visuelles, des supports print et des contenus pour les réseaux sociaux et le web, à Accra puis à Cotonou.",
+        "en": "A passionate graphic designer since 2016, I have spent ten years creating visual identities, print materials and content for social media and the web, first in Accra, then in Cotonou."
+      },
+      {
+        "fr": "Je mêle stratégie, créativité et design pour créer des visuels qui connectent les marques à leur public.",
+        "en": "I blend strategy, creativity and design to create visuals that connect brands with their audience."
+      },
+      {
+        "fr": "Prochaine étape : le design d'interface (UI/UX), l'intégration web et le motion design.",
+        "en": "Next step: interface design (UI/UX), web development and motion design."
+      }
+    ],
+    "logiciels": [
+      {
+        "code": "Ai",
+        "nom": "Illustrator"
+      },
+      {
+        "code": "Ps",
+        "nom": "Photoshop"
+      },
+      {
+        "code": "Xd",
+        "nom": "Adobe XD"
+      },
+      {
+        "code": "In",
+        "nom": "InDesign"
+      },
+      {
+        "code": "Pr",
+        "nom": "Premiere Pro"
+      },
+      {
+        "code": "Ae",
+        "nom": "After Effects"
+      },
+      {
+        "code": "Fg",
+        "nom": "Figma"
+      }
+    ],
+    "langues": [
+      {
+        "nom": {
+          "fr": "Français",
+          "en": "French"
+        },
+        "niveau": {
+          "fr": "langue de scolarisation",
+          "en": "language of education"
+        }
+      },
+      {
+        "nom": {
+          "fr": "Anglais",
+          "en": "English"
+        },
+        "niveau": {
+          "fr": "usage professionnel quotidien",
+          "en": "daily professional use"
+        }
+      },
+      {
+        "nom": {
+          "fr": "Fon",
+          "en": "Fon"
+        },
+        "niveau": null
+      },
+      {
+        "nom": {
+          "fr": "Lingala",
+          "en": "Lingala"
+        },
+        "niveau": null
+      }
+    ]
+  },
+  "services": [
+    {
+      "icone": "plume",
+      "titre": {
+        "fr": "Identité de marque",
+        "en": "Brand identity"
+      },
+      "description": {
+        "fr": "Logos, identités visuelles, palettes et typographies.",
+        "en": "Logos, visual identities, colour palettes and typography."
+      }
+    },
+    {
+      "icone": "palette",
+      "titre": {
+        "fr": "Logos",
+        "en": "Logos"
+      },
+      "description": {
+        "fr": "Des signes simples, lisibles en clair, en sombre et en couleur.",
+        "en": "Simple marks that read in light, dark and colour versions."
+      }
+    },
+    {
+      "icone": "document",
+      "titre": {
+        "fr": "Print & flyers",
+        "en": "Print & flyers"
+      },
+      "description": {
+        "fr": "Affiches, flyers, brochures et roll-ups.",
+        "en": "Posters, flyers, brochures and roll-up banners."
+      }
+    },
+    {
+      "icone": "partage",
+      "titre": {
+        "fr": "Réseaux sociaux",
+        "en": "Social media"
+      },
+      "description": {
+        "fr": "Visuels Instagram et Facebook, bannières web.",
+        "en": "Instagram and Facebook visuals, web banners."
+      }
+    },
+    {
+      "icone": "colis",
+      "titre": {
+        "fr": "Packaging",
+        "en": "Packaging"
+      },
+      "description": {
+        "fr": "Emballages et étiquettes prêts pour l'impression.",
+        "en": "Print-ready packaging and labels."
+      }
+    },
+    {
+      "icone": "calendrier",
+      "titre": {
+        "fr": "Visuels événements",
+        "en": "Event visuals"
+      },
+      "description": {
+        "fr": "Du visuel clé aux déclinaisons pour chaque canal.",
+        "en": "From the key visual to every channel's variant."
+      }
+    }
+  ],
+  "processus": [
+    {
+      "icone": "recherche",
+      "titre": {
+        "fr": "Recherche",
+        "en": "Research"
+      },
+      "description": {
+        "fr": "Comprendre le brief, le public et le marché pour trouver la bonne direction.",
+        "en": "Understanding the brief, the audience and the market to find the right direction."
+      }
+    },
+    {
+      "icone": "idee",
+      "titre": {
+        "fr": "Idéation",
+        "en": "Ideation"
+      },
+      "description": {
+        "fr": "Explorer des concepts : croquis, palettes et choix typographiques.",
+        "en": "Exploring concepts: sketches, palettes and typographic choices."
+      }
+    },
+    {
+      "icone": "plume",
+      "titre": {
+        "fr": "Design",
+        "en": "Design"
+      },
+      "description": {
+        "fr": "Affiner la direction choisie avec soin, jusqu'au moindre détail.",
+        "en": "Refining the chosen direction with care, down to the smallest detail."
+      }
+    },
+    {
+      "icone": "envoi",
+      "titre": {
+        "fr": "Livraison",
+        "en": "Delivery"
+      },
+      "description": {
+        "fr": "Fichiers prêts pour l'impression et le web, retours clients intégrés.",
+        "en": "Print and web-ready files, with client feedback built in."
+      }
+    }
+  ],
+  "chiffres": [
+    {
+      "valeur": 10,
+      "suffixe": "+",
+      "libelle": {
+        "fr": "ans d'expérience",
+        "en": "years of experience"
+      }
+    },
+    {
+      "valeur": 50,
+      "suffixe": "+",
+      "libelle": {
+        "fr": "logos & identités",
+        "en": "logos & identities"
+      }
+    },
+    {
+      "valeur": 20,
+      "suffixe": "+",
+      "libelle": {
+        "fr": "entreprises",
+        "en": "companies"
+      }
+    },
+    {
+      "valeur": 5,
+      "suffixe": "",
+      "libelle": {
+        "fr": "pays",
+        "en": "countries"
+      }
+    }
+  ],
+  "experiences": [
+    {
+      "periode": {
+        "fr": "Janv. 2025 – oct. 2026",
+        "en": "Jan 2025 – Oct 2026"
+      },
+      "poste": {
+        "fr": "Chargé de création graphique (prestataire)",
+        "en": "Graphic design lead (contractor)"
+      },
+      "entreprise": "E-Business Afrique",
+      "ville": "Cotonou",
+      "description": {
+        "fr": "Création graphique en prestation : affiches, flyers, brochures, déclinaisons de marque et visuels sociaux.",
+        "en": "Contract graphic design: posters, flyers, brochures, brand applications and social visuals."
+      }
+    },
+    {
+      "periode": {
+        "fr": "Nov. 2021 – oct. 2024",
+        "en": "Nov 2021 – Oct 2024"
+      },
+      "poste": {
+        "fr": "Graphiste, temps plein",
+        "en": "Graphic designer, full-time"
+      },
+      "entreprise": "Info Visit Ghana Limited",
+      "ville": "Accra",
+      "description": {
+        "fr": "Visuels de campagnes marketing, lancements de produits, événements, bannières web et rapports.",
+        "en": "Visuals for marketing campaigns, product launches, events, web banners and reports."
+      }
+    },
+    {
+      "periode": {
+        "fr": "Juin 2016 – mai 2021",
+        "en": "Jun 2016 – May 2021"
+      },
+      "poste": {
+        "fr": "Graphiste, temps plein",
+        "en": "Graphic designer, full-time"
+      },
+      "entreprise": "ElMajos Limited",
+      "ville": "Accra",
+      "description": {
+        "fr": "Contenus réseaux sociaux et web, communication institutionnelle et cohérence de l'identité visuelle.",
+        "en": "Social media and web content, corporate communication and visual identity consistency."
+      }
+    }
+  ],
+  "projetPhare": {
+    "surtitre": {
+      "fr": "À l'affiche",
+      "en": "Now showing"
+    },
+    "nom": "United Kizdom World Congress",
+    "edition": "Nubian Edition",
+    "image": "evenements/ukwc-nubian-edition",
+    "alt": {
+      "fr": "Affiche du United Kizdom World Congress, Nubian Edition : une arche dorée sous un ciel de crépuscule, du 14 au 19 juillet",
+      "en": "United Kizdom World Congress poster, Nubian Edition: a golden arch under a dusk sky, 14 to 19 July"
+    },
+    "description": {
+      "fr": "Affiche principale d'un congrès mondial de kizomba, du 14 au 19 juillet, réparti sur neuf pays : une ambiance de crépuscule doré, du visuel clé à l'information événementielle.",
+      "en": "Main poster for a world kizomba congress, 14 to 19 July, spread across nine countries: a golden-dusk atmosphere, from the key visual to the event information."
+    },
+    "role": {
+      "fr": "Conception graphique",
+      "en": "Graphic design"
+    },
+    "livrable": {
+      "fr": "Affiche principale",
+      "en": "Main poster"
+    }
+  },
+  "travauxIntro": {
+    "fr": "Chaque projet est une collaboration ancrée dans la stratégie, façonnée par la créativité et affinée par l'itération.",
+    "en": "Every project is a collaboration rooted in strategy, shaped by creativity and refined through iteration."
+  },
+  "travaux": [
+    {
+      "id": "logos",
+      "titre": {
+        "fr": {
+          "ligne1": "Logos &",
+          "ligne2": "identités visuelles"
+        },
+        "en": {
+          "ligne1": "Logos &",
+          "ligne2": "visual identities"
+        }
+      },
+      "intro": {
+        "fr": "Une sélection de quatorze identités pour la restauration, la mode, la beauté, la musique, le voyage, le fitness et la finance, en versions claire, sombre et couleur.",
+        "en": "A selection of fourteen identities for food, fashion, beauty, music, travel, fitness and finance, in light, dark and colour versions."
+      },
+      "disposition": "logos",
+      "note": {
+        "valeur": "50+",
+        "texte": {
+          "fr": "logos et identités réalisés. Ce portfolio n'en présente qu'une sélection.",
+          "en": "logos and identities created. This portfolio shows only a selection."
+        }
+      },
+      "projets": [
+        {
+          "nom": "Dwaso Hemaa",
+          "categorie": {
+            "fr": "Mode",
+            "en": "Fashion"
+          },
+          "image": "logos/dwaso-hemaa"
+        },
+        {
+          "nom": "Beautiful & Chic",
+          "categorie": {
+            "fr": "Beauté",
+            "en": "Beauty"
+          },
+          "image": "logos/beautiful-chic"
+        },
+        {
+          "nom": "Moz Art",
+          "categorie": {
+            "fr": "Studio créatif",
+            "en": "Creative studio"
+          },
+          "image": "logos/moz-art"
+        },
+        {
+          "nom": "Miam Place",
+          "categorie": {
+            "fr": "Restauration",
+            "en": "Restaurant"
+          },
+          "image": "logos/miam-place"
+        },
+        {
+          "nom": "Wanga Cheese",
+          "categorie": {
+            "fr": "Fromage",
+            "en": "Cheese"
+          },
+          "image": "logos/wanga-cheese"
+        },
+        {
+          "nom": "Gold Travel",
+          "categorie": {
+            "fr": "Voyage",
+            "en": "Travel"
+          },
+          "image": "logos/gold-travel"
+        },
+        {
+          "nom": "Cheese House",
+          "categorie": {
+            "fr": "Restauration",
+            "en": "Restaurant"
+          },
+          "image": "logos/cheese-house"
+        },
+        {
+          "nom": "Dela's Smoked Meat",
+          "categorie": {
+            "fr": "Restauration",
+            "en": "Restaurant"
+          },
+          "image": "logos/delas-smoked-meat"
+        },
+        {
+          "nom": "African Youth Mentorship",
+          "categorie": {
+            "fr": "ONG",
+            "en": "NGO"
+          },
+          "image": "logos/african-youth-mentorship"
+        },
+        {
+          "nom": "Remedy Music",
+          "categorie": {
+            "fr": "Musique",
+            "en": "Music"
+          },
+          "image": "logos/remedy-music"
+        },
+        {
+          "nom": "Massfit",
+          "categorie": {
+            "fr": "Fitness",
+            "en": "Fitness"
+          },
+          "image": "logos/massfit"
+        },
+        {
+          "nom": "Manolys Cosmetics",
+          "categorie": {
+            "fr": "Beauté",
+            "en": "Beauty"
+          },
+          "image": "logos/manolys-cosmetics"
+        },
+        {
+          "nom": "Yeelen",
+          "categorie": {
+            "fr": "Fintech",
+            "en": "Fintech"
+          },
+          "image": "logos/yeelen"
+        },
+        {
+          "nom": "Loyd Eyes",
+          "categorie": {
+            "fr": "Photographie",
+            "en": "Photography"
+          },
+          "image": "logos/loyd-eyes"
+        }
+      ]
+    },
+    {
+      "id": "packaging",
+      "titre": {
+        "fr": {
+          "ligne1": "Packaging &",
+          "ligne2": "étiquettes"
+        },
+        "en": {
+          "ligne1": "Packaging &",
+          "ligne2": "labels"
+        }
+      },
+      "intro": {
+        "fr": "Emballages et étiquettes pour l'alimentaire et la cosmétique : logo, mise en situation et fiches produits prêtes pour l'impression.",
+        "en": "Packaging and labels for food and cosmetics: logo, mock-ups and print-ready product sheets."
+      },
+      "disposition": "packaging",
+      "encarts": [
+        {
+          "titre": {
+            "fr": "Une marque qui donne faim",
+            "en": "A brand that makes you hungry"
+          },
+          "texte": {
+            "fr": "De l'identité au visuel publicitaire, Wanga Cheese décline un logo gourmand sur son emballage, avec une palette chaude de jaunes et d'oranges.",
+            "en": "From identity to advertising visual, Wanga Cheese carries an appetising logo onto its packaging, with a warm palette of yellows and oranges."
+          }
+        },
+        {
+          "titre": {
+            "fr": "Des étiquettes qui informent",
+            "en": "Labels that inform"
+          },
+          "texte": {
+            "fr": "Bénéfices produit, contenance et contacts : chaque étiquette se lit en un coup d'œil et se prépare pour l'impression.",
+            "en": "Product benefits, volume and contacts: every label reads at a glance and is prepared for print."
+          }
+        }
+      ],
+      "projets": [
+        {
+          "nom": "Wanga Cheese",
+          "categorie": {
+            "fr": "Visuel & emballage",
+            "en": "Visual & packaging"
+          },
+          "image": "packaging/wanga-cheese-emballage"
+        },
+        {
+          "nom": "Eva's Cosmetics · Beurre de cacao 100 g",
+          "categorie": {
+            "fr": "Étiquette",
+            "en": "Label"
+          },
+          "image": "packaging/evas-beurre-de-cacao"
+        },
+        {
+          "nom": "Gingembre",
+          "categorie": {
+            "fr": "Eva's Spices",
+            "en": "Eva's Spices"
+          },
+          "image": "packaging/evas-gingembre"
+        },
+        {
+          "nom": "Huile de clou de girofle",
+          "categorie": {
+            "fr": "Eva's",
+            "en": "Eva's"
+          },
+          "image": "packaging/evas-huile-clou-de-girofle"
+        }
+      ]
+    },
+    {
+      "id": "affiches",
+      "titre": {
+        "fr": {
+          "ligne1": "Affiches &",
+          "ligne2": "événements"
+        },
+        "en": {
+          "ligne1": "Posters &",
+          "ligne2": "events"
+        }
+      },
+      "intro": {
+        "fr": "Congrès, awards et soirées : des affiches pensées pour être lues d'un coup d'œil et partagées sur Instagram et WhatsApp.",
+        "en": "Congresses, awards and parties: posters designed to be read at a glance and shared on Instagram and WhatsApp."
+      },
+      "disposition": "affiches",
+      "encarts": [
+        {
+          "titre": {
+            "fr": "Des visuels qui remplissent la salle",
+            "en": "Visuals that fill the room"
+          },
+          "texte": {
+            "fr": "Du visuel clé aux horaires, tarifs et lieux, chaque affiche hiérarchise l'information pour une lecture immédiate.",
+            "en": "From key visual to times, prices and venues, every poster ranks the information for an instant read."
+          }
+        }
+      ],
+      "projets": [
+        {
+          "nom": "United Kizdom World Congress",
+          "categorie": {
+            "fr": "Projet à l'honneur",
+            "en": "Featured project"
+          },
+          "image": "evenements/ukwc-nubian-edition"
+        },
+        {
+          "nom": "SBKK Afro Awards",
+          "categorie": {
+            "fr": "Affiche principale",
+            "en": "Main poster"
+          },
+          "image": "evenements/sbkk-afro-awards"
+        },
+        {
+          "nom": "SBKK Afro Awards",
+          "categorie": {
+            "fr": "Catégories",
+            "en": "Categories"
+          },
+          "image": "evenements/sbkk-afro-awards-categories"
+        },
+        {
+          "nom": "Brincadeira · La Sociale",
+          "categorie": {
+            "fr": "Soirée",
+            "en": "Party"
+          },
+          "image": "evenements/brincadeira-la-sociale"
+        }
+      ]
+    },
+    {
+      "id": "flyers",
+      "titre": {
+        "fr": {
+          "ligne1": "Flyers, soirées",
+          "ligne2": "& pochette"
+        },
+        "en": {
+          "ligne1": "Flyers, parties",
+          "ligne2": "& cover art"
+        }
+      },
+      "intro": {
+        "fr": "Communication événementielle pour des ateliers de danse et des soirées à Abidjan, plus une pochette de mixtape : de la typographie forte et de la couleur.",
+        "en": "Event communication for dance workshops and parties in Abidjan, plus a mixtape cover: bold typography and colour."
+      },
+      "disposition": "flyers",
+      "projets": [
+        {
+          "nom": "Muse en Mouvement",
+          "categorie": {
+            "fr": "Série d'ateliers · AK2S",
+            "en": "Workshop series · AK2S"
+          },
+          "image": "flyers/muse-en-mouvement"
+        },
+        {
+          "nom": "Glow & Move",
+          "categorie": {
+            "fr": "Session kizomba",
+            "en": "Kizomba session"
+          },
+          "image": "flyers/glow-and-move"
+        },
+        {
+          "nom": "Nossa",
+          "categorie": {
+            "fr": "Soirée",
+            "en": "Party"
+          },
+          "image": "flyers/nossa"
+        },
+        {
+          "nom": "Stage Intensif Semba",
+          "categorie": {
+            "fr": "Atelier",
+            "en": "Workshop"
+          },
+          "image": "flyers/stage-intensif-semba"
+        },
+        {
+          "nom": "Tulenkey Mixtape",
+          "categorie": {
+            "fr": "Pochette",
+            "en": "Cover art"
+          },
+          "image": "flyers/tulenkey-mixtape"
+        }
+      ]
+    }
+  ],
+  "disponibilite": {
+    "surtitre": {
+      "fr": "Disponible pour",
+      "en": "Available for"
+    },
+    "domaines": {
+      "fr": [
+        "Identité",
+        "Print",
+        "Digital",
+        "Événements"
+      ],
+      "en": [
+        "Identity",
+        "Print",
+        "Digital",
+        "Events"
+      ]
+    },
+    "texte": {
+      "fr": "Basé à Cotonou, je travaille avec des clients au Bénin, au Ghana et en Afrique de l'Ouest.",
+      "en": "Based in Cotonou, I work with clients in Benin, Ghana and across West Africa."
+    },
+    "appel": {
+      "fr": "Logo, packaging, affiche ou campagne complète : parlons de votre prochain projet.",
+      "en": "Logo, packaging, poster or a full campaign: let's talk about your next project."
+    }
+  },
+  "bandeau": {
+    "fr": [
+      "Identité visuelle",
+      "Logos",
+      "Print",
+      "Réseaux sociaux",
+      "Événements",
+      "Packaging"
+    ],
+    "en": [
+      "Visual identity",
+      "Logos",
+      "Print",
+      "Social media",
+      "Events",
+      "Packaging"
+    ]
+  }
+}

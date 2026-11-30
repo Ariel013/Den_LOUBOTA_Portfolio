@@ -1,0 +1,41 @@
+---
+// Icônes Lucide, nommées dans le vocabulaire du contenu (portfolio.json).
+import Lightbulb from '@lucide/astro/icons/lightbulb';
+import PenTool from '@lucide/astro/icons/pen-tool';
+import Target from '@lucide/astro/icons/target';
+import ChartColumnIncreasing from '@lucide/astro/icons/chart-column-increasing';
+import Palette from '@lucide/astro/icons/palette';
+import FileText from '@lucide/astro/icons/file-text';
+import Share2 from '@lucide/astro/icons/share-2';
+import Package from '@lucide/astro/icons/package';
+import CalendarDays from '@lucide/astro/icons/calendar-days';
+import Search from '@lucide/astro/icons/search';
+import Send from '@lucide/astro/icons/send';
+import type { NomIcone } from '../lib/contenu';
+
+interface Props {
+  nom: NomIcone;
+  taille?: number;
+  epaisseur?: number;
+  class?: string;
+}
+
+const composants = {
+  idee: Lightbulb,
+  plume: PenTool,
+  cible: Target,
+  graphique: ChartColumnIncreasing,
+  palette: Palette,
+  document: FileText,
+  partage: Share2,
+  colis: Package,
+  calendrier: CalendarDays,
+  recherche: Search,
+  envoi: Send,
+} satisfies Record<NomIcone, unknown>;
+
+const { nom, taille = 24, epaisseur = 1.6, class: classe } = Astro.props;
+const Composant = composants[nom];
+---
+
+<Composant size={taille} stroke-width={epaisseur} class={classe} aria-hidden="true" />

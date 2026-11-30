@@ -1,0 +1,167 @@
+@import 'tailwindcss';
+
+/* Polices auto-hébergées (fontsource), sous-ensemble latin uniquement. */
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource/archivo-black/latin-400.css';
+@import '@fontsource/cardo/latin-400-italic.css';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
+
+/*
+  Charte reprise du PDF du portfolio (novembre 2026).
+  Couleurs imposées : or #b97114, anthracite #24252a.
+  Contrastes mesurés (WCAG) :
+    or sur crème 3,37:1 → réservé aux grands titres ; texte courant en or-texte (4,69:1)
+    or sur anthracite 3,96:1 → grands titres ; petit texte en or-clair (6,31:1)
+    sable sur anthracite 9,22:1
+*/
+@theme {
+  --color-or: #b97114;
+  --color-or-texte: #9a5c0e;
+  --color-or-clair: #d99a45;
+  --color-sable: #e6c48f;
+  --color-anthracite: #24252a;
+  --color-nuit: #1b1c20;
+  --color-encre: #111113;
+  --color-creme: #f4efe6;
+  --color-creme-2: #ebe3d5;
+  --color-gris: #5d5a55;
+  --color-gris-clair: #a9a49b;
+  --color-trait: #d8cfbf;
+  --color-trait-sombre: #3a3b41;
+
+  --font-affiche: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-bloc: 'Archivo Black', 'Arial Black', sans-serif;
+  --font-serif: 'Cardo', 'Georgia', serif;
+  --font-sans: 'Hanken Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --ease-sortie: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --text-affiche-xl: clamp(4.5rem, 3rem + 9vw, 11rem);
+  --text-affiche-lg: clamp(3rem, 2rem + 5.5vw, 7rem);
+  --text-affiche-md: clamp(2.5rem, 1.8rem + 3.2vw, 4.5rem);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--color-creme);
+    color: var(--color-anthracite);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-or);
+    color: var(--color-encre);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-or);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Titre de section façon affiche : deux lignes, la seconde en or. */
+  .titre-affiche {
+    font-family: var(--font-affiche);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: 0.005em;
+  }
+
+  /* Petit trait or sous les titres, repris du PDF. */
+  /* Fente de révélation d'une ligne de titre : marge haute pour les accents
+     des capitales (É, À), compensée pour ne pas décaler la mise en page. */
+  .fente {
+    display: block;
+    overflow: hidden;
+    padding-block: 0.16em 0.06em;
+    margin-block: -0.16em -0.06em;
+  }
+
+  .trait-or {
+    display: block;
+    width: 2.5rem;
+    height: 3px;
+    background: var(--color-or);
+  }
+
+  /* Étiquette en capitales espacées (surtitres, libellés). */
+  .etiquette {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .conteneur {
+    width: min(100% - 2.5rem, 78rem);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .conteneur {
+      width: min(100% - 5rem, 78rem);
+    }
+  }
+}
+
+/*
+  Animations : le contenu est visible sans JavaScript.
+  La classe .anime n'est posée sur <html> que si le script d'animation tourne
+  et que le visiteur n'a pas demandé à réduire les animations.
+*/
+.anime [data-revele],
+.anime [data-hero] {
+  opacity: 0;
+}
+
+/* Bandeau défilant du pied de page (CSS pur, mis en pause au survol). */
+@keyframes defile {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.bandeau-piste {
+  animation: defile 40s linear infinite;
+}
+
+.bandeau:hover .bandeau-piste {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bandeau-piste {
+    animation: none;
+  }
+}

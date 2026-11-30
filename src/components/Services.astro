@@ -1,0 +1,63 @@
+---
+import TitreSection from './TitreSection.astro';
+import Icone from './Icone.astro';
+import { contenu, type Langue } from '../lib/contenu';
+import { interfaceEn } from '../i18n/interface';
+
+interface Props {
+  langue: Langue;
+}
+
+const { langue } = Astro.props;
+const t = interfaceEn(langue);
+const { services, disponibilite } = contenu;
+---
+
+<section id="services" class="bg-creme-2 py-20 lg:py-28" aria-labelledby="titre-services">
+  <div class="conteneur">
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <TitreSection id="titre-services" numero="02" ligne1={t.servicesTitre[0]} ligne2={t.servicesTitre[1]} />
+      <p data-revele="bloc" class="max-w-md text-lg text-anthracite/80 lg:pb-6">{disponibilite.texte[langue]}</p>
+    </div>
+
+    <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+      {
+        services.map((service, i) => {
+          const sombre = i % 2 === 1;
+          return (
+            <li
+              data-revele="bloc"
+              class:list={[
+                'service group relative flex min-h-56 flex-col justify-between overflow-hidden rounded-3xl p-7 shadow-lg shadow-encre/10',
+                sombre ? 'bg-anthracite text-creme' : 'bg-or text-encre',
+              ]}
+            >
+              <div class="flex items-start justify-between">
+                <span
+                  class:list={[
+                    'grid size-14 place-items-center rounded-2xl transition-transform duration-500 ease-(--ease-sortie) group-hover:-rotate-6',
+                    sombre ? 'bg-or text-encre' : 'bg-anthracite text-or-clair',
+                  ]}
+                >
+                  <Icone nom={service.icone} taille={26} />
+                </span>
+                <span
+                  class:list={['font-affiche text-5xl leading-none', sombre ? 'text-creme/15' : 'text-encre/20']}
+                  aria-hidden="true"
+                >
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+              </div>
+              <div class="mt-10">
+                <h3 class="font-affiche text-3xl tracking-wide uppercase">{service.titre[langue]}</h3>
+                <p class:list={['mt-2 font-medium', sombre ? 'text-creme/80' : 'text-encre']}>
+                  {service.description[langue]}
+                </p>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>

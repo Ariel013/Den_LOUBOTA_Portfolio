@@ -1,0 +1,40 @@
+---
+import TitreSection from './TitreSection.astro';
+import Icone from './Icone.astro';
+import { contenu, type Langue } from '../lib/contenu';
+import { interfaceEn } from '../i18n/interface';
+
+interface Props {
+  langue: Langue;
+}
+
+const { langue } = Astro.props;
+const t = interfaceEn(langue);
+---
+
+<section id="processus" class="relative overflow-hidden bg-nuit py-20 text-creme lg:py-28" aria-labelledby="titre-processus">
+  <div class="absolute top-0 right-0 size-28 bg-or lg:size-40" aria-hidden="true" data-parallaxe="40"></div>
+  <div class="conteneur relative">
+    <TitreSection id="titre-processus" numero="04" ligne1={t.processusTitre[0]} ligne2={t.processusTitre[1]} sombre />
+
+    <ol class="relative mt-16 grid gap-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-8">
+      <span
+        class="absolute top-6 right-0 left-6 hidden h-px border-t border-dashed border-or/60 lg:block"
+        data-trace
+        aria-hidden="true"
+      ></span>
+      {
+        contenu.processus.map((etape, i) => (
+          <li data-revele="bloc" class="relative">
+            <span class="relative grid size-12 place-items-center rounded-lg bg-or text-encre">
+              <Icone nom={etape.icone} taille={22} />
+            </span>
+            <p class="mt-6 font-affiche text-sm text-or-clair tabular-nums">{String(i + 1).padStart(2, '0')}</p>
+            <h3 class="mt-1 font-affiche text-3xl tracking-wide uppercase">{etape.titre[langue]}</h3>
+            <p class="mt-3 max-w-[32ch] text-creme/75">{etape.description[langue]}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

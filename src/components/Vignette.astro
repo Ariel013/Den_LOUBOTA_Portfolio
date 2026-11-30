@@ -1,0 +1,69 @@
+---
+// Une œuvre du portfolio : image cliquable qui s'ouvre dans la visionneuse.
+// Sans JavaScript, le bouton reste inerte et l'image reste visible.
+import { Picture, getImage } from 'astro:assets';
+import { image } from '../lib/contenu';
+import type { Langue } from '../lib/contenu';
+import { interfaceEn } from '../i18n/interface';
+
+interface Props {
+  langue: Langue;
+  chemin: string;
+  nom: string;
+  legende: string;
+  groupe: string;
+  /** Tailles affichées, pour le choix de la bonne variante par le navigateur. */
+  sizes: string;
+  class?: string;
+  classeImage?: string;
+  /** Ajustement de l'image dans son cadre. */
+  ajustement?: 'cover' | 'contain';
+  prioritaire?: boolean;
+}
+
+const {
+  langue,
+  chemin,
+  nom,
+  legende,
+  groupe,
+  sizes,
+  class: classe = '',
+  classeImage = '',
+  ajustement = 'cover',
+  prioritaire = false,
+} = Astro.props;
+const t = interfaceEn(langue);
+const source = image(chemin);
+const grand = await getImage({ src: source, width: Math.min(source.width, 1800), format: 'webp', quality: 82 });
+const alt = `${nom} · ${legende}`;
+---
+
+<button
+  type="button"
+  class:list={['vignette group relative block w-full overflow-hidden text-left', classe]}
+  data-visionneuse={groupe}
+  data-grand={grand.src}
+  data-largeur={grand.attributes.width}
+  data-hauteur={grand.attributes.height}
+  data-alt={alt}
+  data-legende={`${nom} · ${legende}`}
+  aria-label={t.voirEnGrand(nom)}
+  aria-haspopup="dialog"
+>
+  <Picture
+    src={source}
+    alt={alt}
+    formats={['avif']}
+    fallbackFormat="webp"
+    widths={[400, 640, 900, 1280, 1600].filter((l) => l <= source.width)}
+    sizes={sizes}
+    priority={prioritaire}
+    layout="none"
+    class:list={[
+      'h-full w-full transition-transform duration-700 ease-(--ease-sortie) group-hover:scale-[1.03] group-focus-visible:scale-[1.03]',
+      ajustement === 'cover' ? 'object-cover' : 'object-contain',
+      classeImage,
+    ]}
+  />
+</button>

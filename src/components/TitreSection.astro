@@ -1,0 +1,43 @@
+---
+// Titre de section façon affiche : numéro du sommaire, deux lignes, la
+// seconde en or, et le petit trait du PDF dessous.
+interface Props {
+  id: string;
+  numero?: string;
+  ligne1: string;
+  ligne2?: string;
+  /** Fond sombre : première ligne en sable, seconde en or. */
+  sombre?: boolean;
+  taille?: 'lg' | 'md';
+  class?: string;
+}
+
+const { id, numero, ligne1, ligne2, sombre = false, taille = 'lg', class: classe } = Astro.props;
+---
+
+<div class={classe}>
+  {
+    numero && (
+      <p class:list={['etiquette mb-4 tabular-nums', sombre ? 'text-or-clair' : 'text-or-texte']}>({numero})</p>
+    )
+  }
+  <h2
+    id={id}
+    data-revele="titre"
+    class:list={[
+      'titre-affiche',
+      taille === 'lg' ? 'text-(length:--text-affiche-lg)' : 'text-(length:--text-affiche-md)',
+      sombre ? 'text-sable' : 'text-anthracite',
+    ]}
+  >
+    <span class="fente"><span data-ligne class="block">{ligne1}</span></span>
+    {
+      ligne2 && (
+        <span class="fente">
+          <span data-ligne class="block text-or">{ligne2}</span>
+        </span>
+      )
+    }
+  </h2>
+  <span class="trait-or mt-5" aria-hidden="true"></span>
+</div>

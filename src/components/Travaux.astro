@@ -1,0 +1,125 @@
+---
+import TitreSection from './TitreSection.astro';
+import Oeuvre from './Oeuvre.astro';
+import { contenu, type Langue } from '../lib/contenu';
+import { interfaceEn } from '../i18n/interface';
+
+interface Props {
+  langue: Langue;
+}
+
+const { langue } = Astro.props;
+const t = interfaceEn(langue);
+const { travaux, travauxIntro } = contenu;
+---
+
+<div id="travaux">
+  <section class="bg-anthracite pt-20 text-creme lg:pt-28" aria-labelledby="titre-travaux">
+    <div class="conteneur flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <TitreSection
+        id="titre-travaux"
+        numero="03"
+        ligne1={t.sommaire.travaux.split(' ')[0]}
+        ligne2={t.sommaire.travaux.split(' ').slice(1).join(' ')}
+        sombre
+      />
+      <p data-revele="bloc" class="max-w-sm text-lg text-creme/75 lg:pb-6">{travauxIntro[langue]}</p>
+    </div>
+  </section>
+
+  {
+    travaux.map((section) => {
+      const sombre = section.disposition !== 'flyers';
+      const titre = section.titre[langue];
+      const idTitre = `titre-${section.id}`;
+      const commun = { langue, groupe: section.id, sombre };
+      return (
+        <section
+          id={section.id}
+          aria-labelledby={idTitre}
+          class:list={['py-20 lg:py-28', sombre ? 'bg-anthracite text-creme' : 'bg-creme text-anthracite']}
+        >
+          <div class="conteneur">
+            <header class="grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-end">
+              <TitreSection id={idTitre} ligne1={titre.ligne1} ligne2={titre.ligne2} sombre={sombre} taille="md" />
+              <div data-revele="bloc" class="lg:pb-6">
+                <span class="trait-or mb-4 hidden w-8! lg:block" aria-hidden="true" />
+                <p class:list={['text-[0.95rem]', sombre ? 'text-creme/75' : 'text-anthracite/80']}>
+                  {section.intro[langue]}
+                </p>
+              </div>
+            </header>
+
+            {section.disposition === 'logos' && (
+              <div class="mt-14 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-8 [&>*]:break-inside-avoid">
+                {section.projets.map((projet, i) => (
+                  <Oeuvre {...commun} projet={projet} numero={i + 1} sizes="(min-width: 64rem) 25rem, (min-width: 40rem) 45vw, 90vw" />
+                ))}
+                {section.note && (
+                  <div data-revele="bloc" class="rounded-2xl bg-or p-8 text-encre">
+                    <p class="font-affiche text-7xl leading-none">{section.note.valeur}</p>
+                    <p class="mt-3 max-w-[30ch] font-medium">{section.note.texte[langue]}</p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {section.disposition === 'packaging' && (
+              <div class="mt-14 grid gap-x-5 gap-y-10 md:grid-cols-6">
+                <Oeuvre {...commun} projet={section.projets[0]} numero={1} class="md:col-span-4" cadre="aspect-[4/3]" sizes="(min-width: 48rem) 60vw, 90vw" />
+                {section.encarts?.[0] && (
+                  <div data-revele="bloc" class="flex flex-col justify-end rounded-2xl bg-or p-8 text-encre md:col-span-2 md:mb-9">
+                    <h3 class="font-affiche text-3xl leading-tight uppercase">{section.encarts[0].titre[langue]}</h3>
+                    <p class="mt-3 font-medium">{section.encarts[0].texte[langue]}</p>
+                  </div>
+                )}
+                {section.projets.slice(1).map((projet, i) => (
+                  <Oeuvre {...commun} projet={projet} numero={i + 2} class="md:col-span-2" cadre="aspect-[4/3] bg-creme md:aspect-[4/5]" ajustement="contain" sizes="(min-width: 48rem) 30vw, 90vw" />
+                ))}
+                {section.encarts?.[1] && (
+                  <div data-revele="bloc" class="rounded-2xl border border-creme/15 p-8 md:col-span-6 md:flex md:items-center md:gap-12">
+                    <h3 class="font-affiche text-3xl leading-tight text-sable uppercase md:shrink-0">{section.encarts[1].titre[langue]}</h3>
+                    <p class="mt-3 max-w-[60ch] text-creme/80 md:mt-0">{section.encarts[1].texte[langue]}</p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {section.disposition === 'affiches' && (
+              <div class="mt-14 grid gap-x-5 gap-y-10 md:grid-cols-2">
+                <div class="flex flex-col gap-10">
+                  {[0, 3].filter((i) => section.projets[i]).map((i) => (
+                    <Oeuvre {...commun} projet={section.projets[i]} numero={i + 1} sizes="(min-width: 48rem) 45vw, 90vw" />
+                  ))}
+                </div>
+                <div class="flex flex-col gap-10">
+                  {[1, 2].filter((i) => section.projets[i]).map((i) => (
+                    <Oeuvre {...commun} projet={section.projets[i]} numero={i + 1} sizes="(min-width: 48rem) 45vw, 90vw" />
+                  ))}
+                {section.encarts?.[0] && (
+                  <div data-revele="bloc" class="flex flex-1 flex-col justify-center rounded-2xl bg-or p-8 text-encre lg:p-12">
+                    <p class="etiquette w-fit rounded-full bg-anthracite px-4 py-1.5 text-creme">{contenu.projetPhare.surtitre[langue]}</p>
+                    <h3 class="mt-6 font-affiche text-4xl leading-[1.05] uppercase lg:text-5xl">{section.encarts[0].titre[langue]}</h3>
+                    <p class="mt-4 max-w-[48ch] font-medium">{section.encarts[0].texte[langue]}</p>
+                  </div>
+                )}
+                </div>
+              </div>
+            )}
+
+            {section.disposition === 'flyers' && (
+              <div class="mt-14 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
+                {section.projets.slice(0, 2).map((projet, i) => (
+                  <Oeuvre {...commun} projet={projet} numero={i + 1} class="lg:col-span-3" cadre="aspect-[6/6.9]" sizes="(min-width: 64rem) 38rem, (min-width: 40rem) 45vw, 90vw" />
+                ))}
+                {section.projets.slice(2).map((projet, i) => (
+                  <Oeuvre {...commun} projet={projet} numero={i + 3} class="lg:col-span-2" cadre="aspect-square" sizes="(min-width: 64rem) 25rem, (min-width: 40rem) 45vw, 90vw" />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    })
+  }
+</div>

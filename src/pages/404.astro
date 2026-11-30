@@ -1,0 +1,29 @@
+---
+// Page introuvable, bilingue : la langue n'est pas connue pour une adresse inexistante.
+import Base from '../layouts/Base.astro';
+import { contenu } from '../lib/contenu';
+import { interfaceEn } from '../i18n/interface';
+
+const fr = interfaceEn('fr');
+const en = interfaceEn('en');
+---
+
+<Base langue="fr" titre={`${fr.introuvableTitre} · ${contenu.identite.nom}`} indexable={false}>
+  <main class="grid min-h-dvh place-items-center bg-anthracite px-6 py-20 text-creme">
+    <div class="max-w-2xl">
+      <p class="font-bloc text-(length:--text-affiche-xl) leading-none text-or">404<span class="text-sable">.</span></p>
+      <h1 class="titre-affiche mt-6 text-5xl text-sable">{fr.introuvableTitre}</h1>
+      <p class="mt-3 text-lg text-creme/80">{fr.introuvableTexte}</p>
+      <p class="mt-6 text-creme/60" lang="en">
+        <span class="font-semibold text-creme/80">{en.introuvableTitre}.</span>{' '}
+        {en.introuvableTexte}
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/" class="rounded-full bg-or px-6 py-3.5 font-bold text-encre hover:bg-or-clair">{fr.retourAccueil}</a>
+        <a href="/en/" lang="en" class="rounded-full border border-creme/25 px-6 py-3.5 font-bold hover:border-or">
+          {en.retourAccueil}
+        </a>
+      </div>
+    </div>
+  </main>
+</Base>

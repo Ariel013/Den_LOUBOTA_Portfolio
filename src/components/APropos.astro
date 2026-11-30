@@ -1,0 +1,73 @@
+---
+import TitreSection from './TitreSection.astro';
+import { contenu, type Langue } from '../lib/contenu';
+import { interfaceEn } from '../i18n/interface';
+
+interface Props {
+  langue: Langue;
+}
+
+const { langue } = Astro.props;
+const t = interfaceEn(langue);
+const { aPropos } = contenu;
+---
+
+<section id="apropos" class="py-20 lg:py-28" aria-labelledby="titre-apropos">
+  <div class="conteneur grid gap-16 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
+    <div>
+      <TitreSection id="titre-apropos" numero="01" ligne1={t.aProposTitre} taille="md" />
+      <p data-revele="bloc" class="mt-10 font-bloc text-5xl uppercase sm:text-6xl" lang={langue}>
+        {aPropos.salut[langue]}<span class="text-or">.</span>
+      </p>
+      <div class="mt-6 max-w-[62ch] space-y-4 text-lg text-anthracite/85">
+        {aPropos.paragraphes.map((p) => <p data-revele="bloc">{p[langue]}</p>)}
+      </div>
+    </div>
+
+    <div class="lg:pt-24">
+      <h3 class="etiquette flex items-center gap-4" data-revele="bloc">
+        {t.logiciels}
+        <span class="h-px flex-1 bg-anthracite/30" aria-hidden="true"></span>
+        <span class="size-1.5 rounded-full bg-or" aria-hidden="true"></span>
+      </h3>
+      <ul class="mt-8 grid grid-cols-4 gap-x-4 gap-y-7 sm:gap-x-6">
+        {
+          aPropos.logiciels.map((logiciel) => (
+            <li data-revele="bloc" class="logiciel flex flex-col items-center gap-2.5 text-center">
+              <span
+                class="grid aspect-square w-full max-w-[4.5rem] place-items-center rounded-2xl border-2 border-or bg-anthracite font-bloc text-2xl text-or-clair shadow-lg shadow-encre/15 transition-transform duration-500 ease-(--ease-sortie)"
+                aria-hidden="true"
+              >
+                {logiciel.code}
+              </span>
+              <span class="text-sm">{logiciel.nom}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3 class="etiquette mt-14 flex items-center gap-4" data-revele="bloc">
+        {t.langues}
+        <span class="h-px flex-1 bg-anthracite/30" aria-hidden="true"></span>
+        <span class="size-1.5 rounded-full bg-or" aria-hidden="true"></span>
+      </h3>
+      <ul class="mt-6 flex flex-wrap gap-2.5" data-revele="bloc">
+        {
+          aPropos.langues.map((l) => (
+            <li class="rounded-full border border-anthracite/20 px-4 py-2 text-sm">
+              <span class="font-semibold">{l.nom[langue]}</span>
+              {l.niveau && <span class="text-gris"> · {l.niveau[langue]}</span>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .logiciel:hover > span:first-child {
+    translate: 0 -4px;
+    rotate: -4deg;
+  }
+</style>

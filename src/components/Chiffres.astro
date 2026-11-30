@@ -1,0 +1,54 @@
+---
+import { Picture } from 'astro:assets';
+import TitreSection from './TitreSection.astro';
+import { contenu, image, type Langue } from '../lib/contenu';
+import { interfaceEn } from '../i18n/interface';
+
+interface Props {
+  langue: Langue;
+}
+
+const { langue } = Astro.props;
+const t = interfaceEn(langue);
+const illustration = contenu.travaux.flatMap((s) => s.projets).find((p) => p.image === 'flyers/glow-and-move');
+---
+
+<section id="chiffres" class="overflow-hidden" aria-labelledby="titre-chiffres">
+  <div class="grid lg:grid-cols-[1.15fr_1fr]">
+    <div class="px-5 py-20 md:px-10 lg:py-28 lg:pr-16 lg:pl-[max(2.5rem,calc((100vw-78rem)/2))]">
+      <TitreSection id="titre-chiffres" numero="05" ligne1={t.chiffresTitre[0]} ligne2={t.chiffresTitre[1]} />
+      <dl class="mt-14 grid grid-cols-2 gap-x-8 gap-y-12">
+        {
+          contenu.chiffres.map((chiffre) => (
+            <div data-revele="bloc" class="flex flex-col-reverse">
+              <dt class="etiquette mt-2 max-w-[14ch] leading-snug">{chiffre.libelle[langue]}</dt>
+              <dd class="font-affiche text-7xl leading-none text-or-texte sm:text-8xl">
+                <span data-compteur={chiffre.valeur}>{chiffre.valeur}</span>
+                {chiffre.suffixe}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    {
+      illustration && (
+        <div class="relative min-h-[26rem] overflow-hidden bg-anthracite">
+          <div class="absolute inset-[-10%_0]" data-parallaxe="90">
+            <Picture
+              src={image(illustration.image)}
+              alt=""
+              formats={['avif']}
+              fallbackFormat="webp"
+              widths={[640, 900, 1280]}
+              sizes="(min-width: 64rem) 45vw, 100vw"
+              layout="none"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <span class="absolute top-0 left-0 size-20 bg-or" aria-hidden="true" />
+        </div>
+      )
+    }
+  </div>
+</section>

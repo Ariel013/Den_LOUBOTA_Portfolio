@@ -1,0 +1,48 @@
+---
+// La page du portfolio, identique dans les deux langues.
+import Base from '../layouts/Base.astro';
+import Entete from './Entete.astro';
+import Accueil from './Accueil.astro';
+import APropos from './APropos.astro';
+import Services from './Services.astro';
+import Travaux from './Travaux.astro';
+import Processus from './Processus.astro';
+import Chiffres from './Chiffres.astro';
+import ProjetPhare from './ProjetPhare.astro';
+import Experience from './Experience.astro';
+import Contact from './Contact.astro';
+import PiedDePage from './PiedDePage.astro';
+import Visionneuse from './Visionneuse.astro';
+import type { Langue } from '../lib/contenu';
+import { interfaceEn } from '../i18n/interface';
+
+interface Props {
+  langue: Langue;
+}
+
+const { langue } = Astro.props;
+const t = interfaceEn(langue);
+---
+
+<Base langue={langue}>
+  <a
+    href="#contenu"
+    class="fixed top-3 left-3 z-50 -translate-y-24 rounded-full bg-anthracite px-5 py-3 font-semibold text-creme focus:translate-y-0"
+  >
+    {t.lienEvitement}
+  </a>
+  <Entete langue={langue} />
+  <main id="contenu">
+    <Accueil langue={langue} />
+    <APropos langue={langue} />
+    <Services langue={langue} />
+    <Travaux langue={langue} />
+    <Processus langue={langue} />
+    <Chiffres langue={langue} />
+    <ProjetPhare langue={langue} />
+    <Experience langue={langue} />
+    <Contact langue={langue} />
+  </main>
+  <PiedDePage langue={langue} />
+  <Visionneuse langue={langue} />
+</Base>

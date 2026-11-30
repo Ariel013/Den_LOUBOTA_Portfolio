@@ -1,0 +1,109 @@
+---
+import { Picture } from 'astro:assets';
+import Icone from './Icone.astro';
+import { contenu, image, type Langue } from '../lib/contenu';
+import { interfaceEn } from '../i18n/interface';
+
+interface Props {
+  langue: Langue;
+}
+
+const { langue } = Astro.props;
+const t = interfaceEn(langue);
+const { identite, atouts } = contenu;
+const accroche = identite.accroche[langue];
+const portrait = image(identite.portrait.image);
+---
+
+<section class="relative pt-28 pb-14 lg:pt-36 lg:pb-20" aria-labelledby="titre-accueil">
+  <div class="conteneur grid items-center gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
+    <div class="relative">
+      <span
+        class="block font-bloc text-6xl leading-none text-or select-none lg:text-7xl"
+        aria-hidden="true"
+        data-hero="suite">&rdquo;</span
+      >
+      <h1 id="titre-accueil" class="mt-1 font-bloc text-(length:--text-affiche-xl) leading-[0.88] uppercase">
+        <span class="sr-only">{identite.nom} · </span>
+        <span class="relative inline-block px-[0.14em] py-[0.02em]">
+          <span data-hero="pastille" class="absolute inset-0 -z-10 rounded-full bg-or" aria-hidden="true"></span>
+          <span class="block overflow-hidden"><span data-hero="ligne" class="block">{t.port}</span></span>
+        </span>
+        <span class="block overflow-hidden pb-[0.04em]">
+          <span data-hero="ligne" class="block">
+            {t.folio}<span data-hero="point" class="inline-block text-or">.</span>
+          </span>
+        </span>
+      </h1>
+
+      <p
+        data-hero="suite"
+        class="mt-7 inline-block rounded-full bg-or px-5 py-2 text-base font-bold text-encre sm:text-lg"
+      >
+        {identite.metier[langue]}
+      </p>
+      <p data-hero="suite" class="mt-5 font-serif text-3xl italic sm:text-4xl">
+        {accroche.avant}{' '}<span class="text-or-texte">{accroche.mot1}</span>{' '}{accroche.milieu}{' '}<span
+          class="text-or-texte">{accroche.mot2}</span
+        >
+      </p>
+      <span data-hero="suite" class="trait-or mt-4 w-24!" aria-hidden="true"></span>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-md pr-5 pb-5 lg:mr-10 lg:ml-auto">
+      <div
+        data-hero="aplat"
+        class="absolute top-16 right-0 bottom-0 left-16 rounded-[1.75rem] bg-or"
+        aria-hidden="true"
+      >
+      </div>
+      <figure data-hero="portrait" class="relative overflow-hidden rounded-[1.75rem] bg-anthracite shadow-2xl shadow-encre/25">
+        <Picture
+          src={portrait}
+          alt={identite.portrait.alt[langue]}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[400, 640, 900, 1200]}
+          sizes="(min-width: 64rem) 28rem, 90vw"
+          priority
+          layout="none"
+          class="aspect-[4/5] w-full object-cover object-top"
+        />
+        <figcaption
+          class="absolute inset-x-0 bottom-0 bg-linear-to-t from-encre/90 via-encre/50 to-transparent px-6 pt-16 pb-6 text-creme"
+        >
+          <span class="block text-xl font-bold tracking-[0.14em] uppercase">{identite.nom}</span>
+          <span class="etiquette mt-1 block text-or-clair">{identite.ville[langue]}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <p
+    class="etiquette absolute top-36 right-5 hidden text-anthracite [writing-mode:vertical-rl] xl:block"
+    aria-hidden="true"
+  >
+    {t.portfolio} <span class="mx-1 text-or">|</span> {identite.annee}
+  </p>
+
+  <ul
+    class="conteneur mt-16 grid grid-cols-2 gap-y-8 border-y border-trait py-8 sm:grid-cols-4 lg:mt-20"
+    aria-label={identite.metier[langue]}
+  >
+    {
+      atouts.map((atout, i) => (
+        <li
+          data-revele="bloc"
+          class:list={[
+            'flex flex-col items-center gap-3 border-trait px-3 text-center',
+            i % 2 === 1 && 'border-l',
+            i === 2 && 'sm:border-l',
+          ]}
+        >
+          <Icone nom={atout.icone} taille={34} epaisseur={1.4} />
+          <span class="etiquette">{atout.libelle[langue]}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,0 +1,123 @@
+// Animations du portfolio : défilement doux (Lenis) et apparitions (GSAP).
+//
+// Principe : le contenu est lisible sans JavaScript. Le script inline du
+// <head> pose la classe .anime (qui masque les éléments [data-revele]) ; ce
+// module les révèle. S'il ne se charge pas, le filet du <head> retire .anime.
+// Si le visiteur demande à réduire les animations, rien de tout cela ne tourne.
+
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+
+declare global {
+  interface Window {
+    __animationsPretes?: boolean;
+    __lenis?: Lenis;
+  }
+}
+
+const racine = document.documentElement;
+const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (reduit) {
+  racine.classList.remove('anime');
+} else {
+  window.__animationsPretes = true;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.defaults({ ease: 'expo.out', duration: 1.1 });
+
+  // --- Défilement doux ------------------------------------------------------
+  const lenis = new Lenis({ autoRaf: false, anchors: { offset: -72 }, lerp: 0.11 });
+  window.__lenis = lenis;
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((temps) => lenis.raf(temps * 1000));
+  gsap.ticker.lagSmoothing(0);
+
+  // --- Accueil : chorégraphie d'ouverture ------------------------------------
+  const intro = gsap.timeline({ delay: 0.1 });
+  intro
+    .fromTo('[data-hero="marque"]', { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.8 })
+    .fromTo('[data-hero="pastille"]', { autoAlpha: 1, scaleX: 0 }, { scaleX: 1, duration: 0.9, transformOrigin: 'left center' }, '<0.1')
+    .fromTo('[data-hero="ligne"]', { autoAlpha: 1, yPercent: 105 }, { yPercent: 0, stagger: 0.12 }, '<0.25')
+    .fromTo('[data-hero="point"]', { autoAlpha: 0, scale: 0 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: 'back.out(3)' }, '-=0.6')
+    .fromTo('[data-hero="portrait"]', { autoAlpha: 1, clipPath: 'inset(100% 0% 0% 0% round 1.75rem)' }, { clipPath: 'inset(0% 0% 0% 0% round 1.75rem)', duration: 1.4 }, 0.35)
+    .fromTo('[data-hero="aplat"]', { autoAlpha: 0, x: 40, y: 40 }, { autoAlpha: 1, x: 0, y: 0, duration: 1.2 }, 0.7)
+    .fromTo('[data-hero="suite"]', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, stagger: 0.08 }, 0.9);
+
+  // --- Titres de section : chaque ligne monte depuis sa fente ---------------
+  gsap.utils.toArray<HTMLElement>('[data-revele="titre"]').forEach((titre) => {
+    gsap.set(titre, { autoAlpha: 1 });
+    gsap.fromTo(
+      titre.querySelectorAll('[data-ligne]'),
+      { yPercent: 105 },
+      { yPercent: 0, stagger: 0.1, scrollTrigger: { trigger: titre, start: 'top 88%' } },
+    );
+  });
+
+  // --- Blocs : montée douce, par lots ---------------------------------------
+  ScrollTrigger.batch('[data-revele="bloc"]', {
+    start: 'top 90%',
+    once: true,
+    onEnter: (lot) =>
+      gsap.fromTo(lot, { autoAlpha: 0, y: 48 }, { autoAlpha: 1, y: 0, stagger: 0.09, overwrite: true }),
+  });
+
+  // --- Œuvres : dévoilement par rideau --------------------------------------
+  ScrollTrigger.batch('[data-revele="oeuvre"]', {
+    start: 'top 92%',
+    once: true,
+    onEnter: (lot) =>
+      gsap.fromTo(
+        lot,
+        { autoAlpha: 1, clipPath: 'inset(0% 0% 100% 0%)', y: 30 },
+        { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 1.3, stagger: 0.1, clearProps: 'clipPath' },
+      ),
+  });
+
+  // --- Compteurs -------------------------------------------------------------
+  gsap.utils.toArray<HTMLElement>('[data-compteur]').forEach((el) => {
+    const cible = Number(el.dataset.compteur);
+    const valeur = { n: 0 };
+    el.textContent = '0';
+    gsap.to(valeur, {
+      n: cible,
+      duration: 1.8,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+      onUpdate: () => {
+        el.textContent = String(Math.round(valeur.n));
+      },
+    });
+  });
+
+  // --- Tracés (ligne du processus) --------------------------------------------
+  gsap.utils.toArray<HTMLElement>('[data-trace]').forEach((trait) => {
+    gsap.fromTo(
+      trait,
+      { scaleX: 0 },
+      {
+        scaleX: 1,
+        ease: 'none',
+        transformOrigin: 'left center',
+        scrollTrigger: { trigger: trait, start: 'top 85%', end: 'top 45%', scrub: true },
+      },
+    );
+  });
+
+  // --- Parallaxe légère --------------------------------------------------------
+  gsap.utils.toArray<HTMLElement>('[data-parallaxe]').forEach((el) => {
+    const amplitude = Number(el.dataset.parallaxe) || 60;
+    gsap.fromTo(
+      el,
+      { y: -amplitude / 2 },
+      {
+        y: amplitude / 2,
+        ease: 'none',
+        scrollTrigger: { trigger: el.parentElement ?? el, start: 'top bottom', end: 'bottom top', scrub: true },
+      },
+    );
+  });
+
+  // Les images chargées tard changent la hauteur de la page.
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+}

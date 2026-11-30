@@ -1,0 +1,83 @@
+---
+import X from '@lucide/astro/icons/x';
+import ChevronLeft from '@lucide/astro/icons/chevron-left';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import type { Langue } from '../lib/contenu';
+import { interfaceEn } from '../i18n/interface';
+
+interface Props {
+  langue: Langue;
+}
+
+const { langue } = Astro.props;
+const t = interfaceEn(langue);
+---
+
+<dialog
+  id="visionneuse"
+  aria-label={t.visionneuse}
+  data-format-position={t.position('{i}', '{n}')}
+  class="visionneuse m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-creme"
+>
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <p data-v="position" class="etiquette text-gris-clair tabular-nums" aria-live="polite"></p>
+      <button
+        type="button"
+        data-v="fermer"
+        aria-label={t.fermer}
+        class="grid size-11 place-items-center rounded-full bg-creme/10 transition-colors hover:bg-or hover:text-encre"
+      >
+        <X size={22} aria-hidden="true" />
+      </button>
+    </div>
+
+    <div data-v="scene" class="relative flex min-h-0 flex-1 items-center justify-center px-2 sm:px-20">
+      <img data-v="image" alt="" class="max-h-full max-w-full rounded-lg object-contain shadow-2xl" decoding="async" />
+      <button
+        type="button"
+        data-v="precedent"
+        aria-label={t.precedent}
+        class="fleche absolute top-1/2 left-2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-encre/70 transition-colors hover:bg-or hover:text-encre sm:left-5"
+      >
+        <ChevronLeft size={26} aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        data-v="suivant"
+        aria-label={t.suivant}
+        class="fleche absolute top-1/2 right-2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-encre/70 transition-colors hover:bg-or hover:text-encre sm:right-5"
+      >
+        <ChevronRight size={26} aria-hidden="true" />
+      </button>
+    </div>
+
+    <p data-v="legende" class="px-4 py-4 text-center font-semibold sm:px-6"></p>
+  </div>
+</dialog>
+
+<style>
+  .visionneuse::backdrop {
+    background: color-mix(in oklab, var(--color-encre) 97%, transparent);
+    backdrop-filter: blur(6px);
+  }
+  .visionneuse[open] {
+    animation: apparition 0.35s var(--ease-sortie);
+  }
+  [data-v='image'] {
+    opacity: 0;
+    scale: 0.98;
+    transition:
+      opacity 0.35s var(--ease-sortie),
+      scale 0.5s var(--ease-sortie);
+  }
+  [data-v='image']:global(.est-chargee) {
+    opacity: 1;
+    scale: 1;
+  }
+  @keyframes apparition {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

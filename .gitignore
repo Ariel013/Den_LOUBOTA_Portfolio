@@ -1,0 +1,43 @@
+# Dépendances
+node_modules/
+.pnpm-store/
+
+# Sorties de build
+dist/
+.astro/
+.vercel/
+.output/
+
+# Outils de navigateur (captures, instantanés)
+.playwright-cli/
+.playwright-mcp/
+
+# Environnement — jamais de secrets dans le dépôt
+.env
+.env.*
+!.env.example
+
+# Journaux
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sources brutes du graphiste (≈ 75 Mo, jusqu'à 12 Mo par image) :
+# elles restent sur le disque, seules les versions optimisées entrent dans le dépôt.
+docs/sources/
+
+# Métadonnées Windows / WSL / macOS
+*:Zone.Identifier
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Éditeurs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Claude Code — réglages locaux
+.claude/settings.local.json

@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import { contenu, image, type Langue } from '../lib/contenu';
+import { accueil } from '../i18n/interface';
+
+interface Props {
+  langue: Langue;
+  titre?: string;
+  description?: string;
+  /** Page sans équivalent indexable (404) : pas de canonique ni d'alternates. */
+  indexable?: boolean;
+}
+
+const { identite } = contenu;
+const {
+  langue,
+  titre = identite.seo.titre[langue],
+  description = identite.seo.description[langue],
+  indexable = true,
+} = Astro.props;
+
+const site = Astro.site ?? new URL('http://localhost:4321');
+const canonique = new URL(accueil(langue), site).href;
+const apercu = await getImage({
+  src: image(identite.portrait.image),
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  position: 'top',
+  format: 'jpg',
+  quality: 80,
+});
+const apercuUrl = new URL(apercu.src, site).href;
+---
+
+<!doctype html>
+<html lang={langue}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#24252a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!--
+      Masque les éléments animés avant le premier rendu, sauf si le visiteur
+      réduit les animations. Filet : si le module d'animation ne s'est pas
+      lancé après 2,5 s, tout redevient visible.
+    -->
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anime');
+        setTimeout(function () {
+          if (!window.__animationsPretes) document.documentElement.classList.remove('anime');
+        }, 2500);
+      }
+    </script>
+
+    {
+      indexable ? (
+        <>
+          <link rel="canonical" href={canonique} />
+          <link rel="alternate" hreflang="fr" href={new URL(accueil('fr'), site).href} />
+          <link rel="alternate" hreflang="en" href={new URL(accueil('en'), site).href} />
+          <link rel="alternate" hreflang="x-default" href={new URL(accueil('fr'), site).href} />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={apercuUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={langue === 'fr' ? 'fr_FR' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Polices critiques : le titre d'accueil et les titres de section. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href={(await import('@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url')).default}
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href={(await import('@fontsource/anton/files/anton-latin-400-normal.woff2?url')).default}
+    />
+  </head>
+  <body class="overflow-x-clip">
+    <slot />
+    <script>
+      import '../scripts/animations';
+      import '../scripts/visionneuse';
+      import '../scripts/menu';
+    </script>
+  </body>
+</html>

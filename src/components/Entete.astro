@@ -1,0 +1,166 @@
+---
+import PenTool from '@lucide/astro/icons/pen-tool';
+import { contenu, type Langue } from '../lib/contenu';
+import { accueil, interfaceEn } from '../i18n/interface';
+
+interface Props {
+  langue: Langue;
+}
+
+const { langue } = Astro.props;
+const t = interfaceEn(langue);
+const autre: Langue = langue === 'fr' ? 'en' : 'fr';
+
+const liens = [
+  ['apropos', t.sommaire.apropos],
+  ['services', t.sommaire.services],
+  ['travaux', t.sommaire.travaux],
+  ['processus', t.sommaire.processus],
+  ['chiffres', t.sommaire.chiffres],
+  ['experience', t.sommaire.experience],
+] as const;
+---
+
+<header
+  data-entete
+  class="entete fixed inset-x-0 top-0 z-40 transition-[translate,background-color,box-shadow] duration-500 ease-(--ease-sortie)"
+>
+  <div class="conteneur flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
+    <a href={accueil(langue)} class="flex items-center gap-3" data-hero="marque">
+      <span class="grid size-10 place-items-center rounded-xl bg-anthracite text-or">
+        <PenTool size={20} stroke-width={1.8} aria-hidden="true" />
+      </span>
+      <span class="leading-tight">
+        <span class="block text-[0.95rem] font-bold tracking-[0.16em] uppercase">{contenu.identite.nom}</span>
+        <span class="hidden text-[0.65rem] font-medium tracking-[0.14em] text-gris uppercase sm:block">
+          {contenu.identite.signature[langue]}
+        </span>
+      </span>
+    </a>
+
+    <nav aria-label={t.navigation} class="hidden xl:block">
+      <ol class="flex items-center gap-6 text-[0.78rem] whitespace-nowrap font-semibold tracking-[0.08em] uppercase">
+        {
+          liens.map(([ancre, libelle], i) => (
+            <li>
+              <a href={`#${ancre}`} class="lien-nav group flex items-baseline gap-1.5">
+                <span class="text-[0.65rem] text-or-texte tabular-nums">0{i + 1}</span>
+                <span>{libelle}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={accueil(autre)}
+        hreflang={autre}
+        lang={autre}
+        aria-label={t.autreLangueLabel}
+        class="grid h-10 min-w-10 place-items-center rounded-full border border-anthracite/20 px-3 text-xs font-bold tracking-[0.12em] transition-colors hover:border-or hover:bg-or hover:text-encre"
+      >
+        {t.autreLangueCourt}
+      </a>
+      <a
+        href="#contact"
+        class="hidden h-10 items-center rounded-full bg-anthracite px-5 text-xs font-bold tracking-[0.12em] text-creme uppercase transition-colors hover:bg-or hover:text-encre sm:flex"
+      >
+        {t.sommaire.contact}
+      </a>
+      <button
+        type="button"
+        data-menu-bouton
+        data-ouvrir={t.menu}
+        data-fermer={t.fermerMenu}
+        aria-expanded="false"
+        aria-controls="menu-mobile"
+        aria-label={t.menu}
+        class="bouton-menu grid size-10 place-items-center rounded-full bg-anthracite text-creme xl:hidden"
+      >
+        <span class="relative block h-3 w-4" aria-hidden="true">
+          <span class="trait-menu absolute inset-x-0 top-0 h-0.5 bg-current"></span>
+          <span class="trait-menu absolute inset-x-0 bottom-0 h-0.5 bg-current"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+</header>
+
+<!-- Hors de l'en-tête : son flou d'arrière-plan ferait du panneau fixe un enfant de l'en-tête. -->
+<div
+  id="menu-mobile"
+  data-menu-panneau
+  class="panneau-menu fixed inset-x-0 top-16 bottom-0 z-30 overflow-y-auto bg-anthracite text-creme lg:top-[4.5rem] xl:hidden"
+>
+  <nav aria-label={t.navigation} class="conteneur flex min-h-full flex-col justify-between gap-10 py-10">
+    <ol class="space-y-1">
+      {
+        [...liens, ['contact', t.sommaire.contact] as const].map(([ancre, libelle], i) => (
+          <li>
+            <a href={`#${ancre}`} class="flex items-baseline gap-4 py-2">
+              <span class="text-xs text-or-clair tabular-nums">({String(i + 1).padStart(2, '0')})</span>
+              <span class="font-affiche text-4xl uppercase sm:text-5xl">{libelle}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="text-sm text-gris-clair">
+      {contenu.contact.telephone}<br />{contenu.contact.email}
+    </p>
+  </nav>
+</div>
+
+<style>
+  .entete[data-defile] {
+    background: color-mix(in oklab, var(--color-creme) 92%, transparent);
+    box-shadow: 0 1px 0 var(--color-trait);
+  }
+  .entete[data-cache] {
+    translate: 0 -100%;
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    .entete[data-defile] {
+      backdrop-filter: blur(10px);
+    }
+  }
+
+  .lien-nav span:last-child {
+    background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 1.5px;
+    transition: background-size 0.4s var(--ease-sortie);
+  }
+  .lien-nav:hover span:last-child,
+  .lien-nav:focus-visible span:last-child {
+    background-size: 100% 1.5px;
+  }
+
+  .panneau-menu {
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.6s var(--ease-sortie),
+      visibility 0s linear 0.6s;
+  }
+  .panneau-menu[data-ouvert] {
+    visibility: visible;
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 0.6s var(--ease-sortie);
+  }
+
+  .trait-menu {
+    transition:
+      translate 0.4s var(--ease-sortie),
+      rotate 0.4s var(--ease-sortie);
+  }
+  .bouton-menu[aria-expanded='true'] .trait-menu:first-child {
+    translate: 0 5px;
+    rotate: 45deg;
+  }
+  .bouton-menu[aria-expanded='true'] .trait-menu:last-child {
+    translate: 0 -5px;
+    rotate: -45deg;
+  }
+</style>
