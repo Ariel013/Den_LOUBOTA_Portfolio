@@ -32,6 +32,13 @@ Carte des documents : `CLAUDE.md` (règles), `A-FAIRE.md` (hors code),
 
 ## 📓 Journal des sessions (plus récent en haut)
 
+### 2026-11-30 (nuit) — Une seule 3D pour toutes les cartes
+Retour de Kevin : la 3D n'était pas homogène (anneau, rayon, cartes plates).
+Grammaire commune dans relief.ts : toutes les cartes (œuvres, services,
+encarts, logiciels, étapes) s'inclinent, se soulèvent et prennent la lumière
+de la même façon ; toutes entrent en se levant depuis la profondeur.
+L'inclinaison propre au rayon est supprimée au profit de la commune.
+
 ### 2026-11-30 (soir) — Audit front et relief 3D
 Audit Playwright + axe (375 et 1440 px). Corrigé : saut de mise en page au
 bureau (CLS 0,669 → 0,002, cause : pile et éventail disposés par JS après le

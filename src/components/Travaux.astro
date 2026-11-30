@@ -73,7 +73,7 @@ const ajustementFlyer = (projet: Projet) => (Math.abs(rapport(projet.image) - 0.
                   ))}
                   {section.note && (
                     <li class="defilant-carte" data-carte>
-                      <div class="flex aspect-[4/3] flex-col justify-end rounded-2xl bg-or p-8 text-encre">
+                      <div data-carte3d class="relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-2xl bg-or p-8 text-encre">
                         <p class="font-affiche text-7xl leading-none">{section.note.valeur}</p>
                         <p class="mt-3 max-w-[30ch] font-medium">{section.note.texte[langue]}</p>
                       </div>
@@ -94,7 +94,7 @@ const ajustementFlyer = (projet: Projet) => (Math.abs(rapport(projet.image) - 0.
                       </li>
                       {i === 0 && section.encarts?.[0] && (
                         <li class="defilant-carte defilant-encart" data-carte>
-                          <div class="flex h-(--h) flex-col justify-end rounded-2xl bg-or p-7 text-encre">
+                          <div data-carte3d class="relative flex h-(--h) flex-col justify-end overflow-hidden rounded-2xl bg-or p-7 text-encre">
                             <h3 class="font-affiche text-3xl leading-tight uppercase">{section.encarts[0].titre[langue]}</h3>
                             <p class="mt-3 font-medium">{section.encarts[0].texte[langue]}</p>
                           </div>
@@ -104,7 +104,7 @@ const ajustementFlyer = (projet: Projet) => (Math.abs(rapport(projet.image) - 0.
                   ))}
                   {section.encarts?.[1] && (
                     <li class="defilant-carte defilant-encart" data-carte>
-                      <div class="flex h-(--h) flex-col justify-end rounded-2xl border border-creme/15 p-7">
+                      <div data-carte3d class="relative flex h-(--h) flex-col justify-end overflow-hidden rounded-2xl border border-creme/15 bg-anthracite p-7">
                         <h3 class="font-affiche text-3xl leading-tight text-sable uppercase">{section.encarts[1].titre[langue]}</h3>
                         <p class="mt-3 text-creme/80">{section.encarts[1].texte[langue]}</p>
                       </div>
@@ -126,7 +126,7 @@ const ajustementFlyer = (projet: Projet) => (Math.abs(rapport(projet.image) - 0.
                 </ul>
                 <div class="flex flex-col justify-end gap-10">
                   {section.encarts?.[0] && (
-                    <div data-revele="bloc" class="rounded-2xl bg-or p-8 text-encre lg:p-12">
+                    <div data-revele="carte" data-carte3d class="relative overflow-hidden rounded-2xl bg-or p-8 text-encre lg:p-12">
                       <p class="etiquette w-fit rounded-full bg-anthracite px-4 py-1.5 text-creme">{contenu.projetPhare.surtitre[langue]}</p>
                       <h3 class="mt-6 font-affiche text-4xl leading-[1.05] uppercase lg:text-5xl">{section.encarts[0].titre[langue]}</h3>
                       <p class="mt-4 max-w-[48ch] font-medium">{section.encarts[0].texte[langue]}</p>
