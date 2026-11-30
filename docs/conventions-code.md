@@ -32,6 +32,10 @@ outils en anglais (`props`, `sizes`, `srcset`).
 - Le contenu reste visible sans JavaScript (classe `.anime` posée par le
   `<head>`, retirée par le filet si le module ne démarre pas).
 - `prefers-reduced-motion: reduce` coupe tout.
+- Séries d'œuvres : `data-defilant="courbe|rayon|pile|eventail"` (logos, packaging,
+  affiches, flyers), piste `data-piste`, cartes `data-carte`, commandes `Commandes.astro`.
+  Sans JS : rangée à défilement natif ; avec réduction des animations : commandes
+  sans effet. Deux séries voisines ne partagent pas le même comportement.
 - Une ligne de titre animée passe dans `.fente` (marge pour les accents).
 
 ## Couleurs (contrastes mesurés)

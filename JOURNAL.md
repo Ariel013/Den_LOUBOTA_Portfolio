@@ -62,6 +62,13 @@ Non vérifié : rendu sur un vrai téléphone, Safari/iOS, comportement en ligne
 
 ## 🎓 Leçons apprises
 
+### Un script qui change la mise en page passe avant celui qui la mesure (2026-11-30)
+Les flyers en éventail restaient invisibles au défilement.
+Cause : le module des défilants transformait les rangées en pile et en éventail
+après que les animations avaient mesuré leurs points de déclenchement.
+Règle : charger tout module qui modifie la mise en page avant celui des
+animations au défilement ; tester en défilant à la molette, pas par saut direct.
+
 ### Un fond flouté rend le panneau fixe prisonnier de son parent (2026-11-30)
 Le menu mobile s'ouvrait (bouton en croix) mais restait invisible.
 Cause : `backdrop-filter` sur l'en-tête crée un bloc conteneur pour ses

@@ -135,53 +135,158 @@
   }
 
   /*
-    Carrousel des logos : sur petit écran, une rangée qui défile au doigt,
-    une carte à la fois et le bord de la suivante visible, pour montrer qu'on
-    peut glisser. Défilement natif (scroll-snap) : marche sans JavaScript.
-    À partir de 48rem, la grille en colonnes reprend.
+    Défilants : trois façons de feuilleter une série (logos, packaging,
+    affiches). Socle commun, sans JavaScript : une rangée qui défile au doigt,
+    à la molette ou au clavier, la carte suivante visible au bord. La piste
+    déborde du conteneur jusqu'aux bords de l'écran. Le module
+    src/scripts/defilants.ts ajoute les commandes et les effets.
   */
-  .carrousel {
+  .defilant-piste {
+    /* Écart entre le bord de l'écran et le conteneur (voir .conteneur). */
+    --marge: max(1.25rem, (100vw - 78rem) / 2);
     display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    /* Déborde du conteneur jusqu'aux bords de l'écran. */
-    margin-inline: -1.25rem;
-    padding: 0 1.25rem 0.5rem;
-    scroll-padding-inline: 1.25rem;
+    gap: 1.25rem;
+    margin-inline: calc(-1 * var(--marge));
+    padding: 1.5rem var(--marge) 2rem;
+    scroll-padding-inline: var(--marge);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
-  }
-
-  .carrousel::-webkit-scrollbar {
-    display: none;
-  }
-
-  .carrousel > * {
-    flex: 0 0 82%;
-    scroll-snap-align: start;
+    list-style: none;
   }
 
   @media (min-width: 48rem) {
-    .carrousel {
-      display: block;
-      columns: 2;
-      column-gap: 1.25rem;
-      margin-inline: 0;
-      padding: 0;
-      overflow: visible;
-    }
-
-    .carrousel > * {
-      margin-bottom: 2rem;
-      break-inside: avoid;
+    .defilant-piste {
+      --marge: max(2.5rem, (100vw - 78rem) / 2);
     }
   }
 
-  @media (min-width: 64rem) {
-    .carrousel {
-      columns: 3;
+  .defilant-piste::-webkit-scrollbar {
+    display: none;
+  }
+
+  .defilant-carte {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  .defilant-piste.est-saisie {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+  }
+
+  /* Logos : cartes de même taille, centrées ; l'écran se courbe (JS). */
+  [data-defilant='courbe'] {
+    --carte: min(78vw, 26rem);
+  }
+
+  /* La première et la dernière carte peuvent venir au centre. */
+  [data-defilant='courbe'] .defilant-piste {
+    padding-inline: calc(50vw - var(--carte) / 2);
+  }
+
+  [data-defilant='courbe'] .defilant-carte {
+    width: var(--carte);
+    scroll-snap-align: center;
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+
+  /* Packaging : un rayon, tous les produits à la même hauteur. */
+  [data-defilant='rayon'] {
+    --h: 15rem;
+  }
+
+  [data-defilant='rayon'] .defilant-piste {
+    align-items: flex-start;
+    scroll-snap-type: x proximity;
+  }
+
+  /* Une étiquette très longue est plafonnée à l'écran (et y perd en hauteur). */
+  [data-defilant='rayon'] .defilant-carte {
+    width: min(85vw, var(--h) * var(--r, 0.75));
+    perspective: 900px;
+  }
+
+  [data-defilant='rayon'] .defilant-encart {
+    width: min(78vw, 19rem);
+  }
+
+  [data-defilant='rayon'] .vignette {
+    transition:
+      transform 0.5s var(--ease-sortie),
+      box-shadow 0.5s var(--ease-sortie);
+  }
+
+  @media (min-width: 48rem) {
+    [data-defilant='rayon'] {
+      --h: 21rem;
+    }
+  }
+
+  /* Affiches : sans JS, une rangée ; avec JS, une pile de cartes. */
+  [data-defilant='pile'] .defilant-carte {
+    width: min(78vw, 26rem);
+  }
+
+  /* Marge droite : les affiches du dessous dépassent sur le côté. */
+  [data-defilant='pile'] .defilant-piste.est-pile {
+    display: grid;
+    margin: 0;
+    padding: 0 3.5rem 1rem 0;
+    overflow: visible;
+    touch-action: pan-y;
+  }
+
+  .est-pile .defilant-carte {
+    grid-area: 1 / 1;
+    width: 100%;
+    transform-origin: 50% 90%;
+    will-change: transform;
+  }
+
+  .est-pile .defilant-carte:not(.est-dessus) figcaption,
+  .est-eventail .defilant-carte:not(.est-dessus) figcaption {
+    opacity: 0;
+  }
+
+  /* Flyers : sans JS, une rangée ; avec JS, un éventail tenu en main. */
+  [data-defilant='eventail'] .defilant-carte {
+    width: min(70vw, 22rem);
+  }
+
+  [data-defilant='eventail'] .defilant-piste.est-eventail {
+    display: grid;
+    justify-items: center;
+    margin: 0;
+    /* Les cartes des bords descendent en tournant : place sous l'éventail. */
+    padding: 2rem 0 4.5rem;
+    overflow: visible;
+    touch-action: pan-y;
+  }
+
+  .est-eventail .defilant-carte {
+    grid-area: 1 / 1;
+    /* Pivot loin sous la carte : les voisines s'ouvrent en arc. */
+    transform-origin: 50% 180%;
+    will-change: transform;
+  }
+
+  .est-eventail .defilant-carte:not(.est-dessus) {
+    cursor: pointer;
+  }
+
+  @media (min-width: 48rem) {
+    [data-defilant='pile'] .defilant-piste.est-pile {
+      padding-right: 0;
+    }
+
+    /* Sans JS, la rangée reste dans sa colonne, sans passer sous l'encart. */
+    [data-defilant='pile'] .defilant-piste:not(.est-pile) {
+      margin-right: 0;
+      padding-right: 0;
     }
   }
 }
