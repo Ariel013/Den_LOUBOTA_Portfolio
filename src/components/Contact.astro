@@ -67,11 +67,11 @@ const moitie = Math.ceil(domaines.length / 2);
         <dl class="mt-12 space-y-4 text-lg" data-revele="bloc">
           <div class="flex items-center gap-4">
             <dt><Phone size={20} class="text-or-clair" aria-label={t.appeler} /></dt>
-            <dd><a href={`tel:${contact.telephoneInternational}`} class="lien-souligne">{contact.telephone}</a></dd>
+            <dd><a href={`tel:${contact.telephoneInternational}`} class="lien-souligne inline-block py-2.5">{contact.telephone}</a></dd>
           </div>
           <div class="flex items-center gap-4">
             <dt><Mail size={20} class="text-or-clair" aria-label="E-mail" /></dt>
-            <dd><a href={`mailto:${contact.email}`} class="lien-souligne">{contact.email}</a></dd>
+            <dd><a href={`mailto:${contact.email}`} class="lien-souligne inline-block py-2.5">{contact.email}</a></dd>
           </div>
           <div class="flex items-center gap-4">
             <dt><MapPin size={20} class="text-or-clair" aria-label={langue === 'fr' ? 'Lieu' : 'Location'} /></dt>
@@ -93,7 +93,8 @@ const moitie = Math.ceil(domaines.length / 2);
 
 <style>
   .lien-souligne {
-    background: linear-gradient(var(--color-or), var(--color-or)) no-repeat left bottom / 100% 1px;
+    /* Trait posé sous le texte, pas sous la zone tactile agrandie (py-2.5). */
+    background: linear-gradient(var(--color-or), var(--color-or)) no-repeat left 0 bottom 0.55rem / 100% 1px;
     transition: background-size 0.4s var(--ease-sortie);
   }
   .lien-souligne:hover {

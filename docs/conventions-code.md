@@ -36,6 +36,12 @@ outils en anglais (`props`, `sizes`, `srcset`).
   affiches, flyers), piste `data-piste`, cartes `data-carte`, commandes `Commandes.astro`.
   Sans JS : rangée à défilement natif ; avec réduction des animations : commandes
   sans effet. Deux séries voisines ne partagent pas le même comportement.
+- Relief 3D des pièces maîtresses : `data-relief="amplitude"` sur le bloc,
+  `data-profondeur="z"` sur ses couches, `data-reflet` pour la lumière
+  (`src/scripts/relief.ts`). Réservé à l'essentiel : portrait, projet à l'honneur.
+- Classes posées par le `<head>` : `.defilants` (JS actif) et `.relief3d`
+  (animations permises) ; toute disposition JS se décrit en CSS sous ces
+  classes pour être en place au premier rendu (pas de saut de mise en page).
 - Une ligne de titre animée passe dans `.fente` (marge pour les accents).
 
 ## Couleurs (contrastes mesurés)
@@ -43,7 +49,8 @@ outils en anglais (`props`, `sizes`, `srcset`).
 | Usage | Jeton | Contraste |
 |---|---|---|
 | Grand titre or sur crème | `or` | 3,37:1 (grand texte seulement) |
-| Petit texte or sur crème | `or-texte` | 4,69:1 |
+| Petit texte or sur crème | `or-texte` | 5,57:1 (5,01:1 sur `creme-2`) |
+| Petit texte sur sable | `encre` | 9,22:1 (`or-texte` : 3,84:1, grands titres seulement) |
 | Petit texte or sur anthracite | `or-clair` | 6,31:1 |
 | Titre sable sur anthracite | `sable` | 9,22:1 |
 | Petit texte sur aplat or | `encre` | 4,45:1 (gras ou ≥ 18 px) |

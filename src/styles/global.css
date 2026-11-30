@@ -10,13 +10,13 @@
   Charte reprise du PDF du portfolio (novembre 2026).
   Couleurs imposées : or #b97114, anthracite #24252a.
   Contrastes mesurés (WCAG) :
-    or sur crème 3,37:1 → réservé aux grands titres ; texte courant en or-texte (4,69:1)
+    or sur crème 3,37:1 → réservé aux grands titres ; texte courant en or-texte (5,57:1 ; 5,01:1 sur crème foncé)
     or sur anthracite 3,96:1 → grands titres ; petit texte en or-clair (6,31:1)
     sable sur anthracite 9,22:1
 */
 @theme {
   --color-or: #b97114;
-  --color-or-texte: #9a5c0e;
+  --color-or-texte: #8a520c;
   --color-or-clair: #d99a45;
   --color-sable: #e6c48f;
   --color-anthracite: #24252a;
@@ -135,12 +135,27 @@
   }
 
   /*
-    Défilants : trois façons de feuilleter une série (logos, packaging,
-    affiches). Socle commun, sans JavaScript : une rangée qui défile au doigt,
-    à la molette ou au clavier, la carte suivante visible au bord. La piste
-    déborde du conteneur jusqu'aux bords de l'écran. Le module
-    src/scripts/defilants.ts ajoute les commandes et les effets.
+    Défilants : quatre façons de feuilleter une série (logos, packaging,
+    affiches, flyers). Socle commun, sans JavaScript : une rangée qui défile
+    au doigt, à la molette ou au clavier, la carte suivante visible au bord.
+    La piste déborde du conteneur jusqu'aux bords de l'écran.
+
+    Le <head> pose .defilants sur <html> dès que JavaScript tourne, et
+    .relief3d si le visiteur ne réduit pas les animations : les dispositions
+    pile, éventail et anneau sont donc en place au premier affichage (pas de
+    saut de mise en page). Filet : si src/scripts/defilants.ts ne démarre pas,
+    le <head> retire ces classes et la rangée revient.
   */
+  .commandes {
+    display: none;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .defilants .commandes {
+    display: flex;
+  }
+
   .defilant-piste {
     /* Écart entre le bord de l'écran et le conteneur (voir .conteneur). */
     --marge: max(1.25rem, (100vw - 78rem) / 2);
@@ -200,6 +215,57 @@
     gap: 0.75rem;
   }
 
+  /*
+    Anneau 3D : les logos sont posés à l'intérieur d'un cylindre que l'on fait
+    tourner. Chaque carte est placée par JS (translateZ, rotateY) ; ici, la
+    scène : perspective, hauteur réservée, cartes empilées au centre.
+  */
+  .relief3d [data-defilant='courbe'] .defilant-piste {
+    position: relative;
+    display: block;
+    height: calc(var(--carte) * 0.75 * 1.35 + 5rem);
+    margin-block: 0;
+    padding: 0;
+    overflow: visible;
+    perspective: 1100px;
+    perspective-origin: 50% 45%;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  /* Ombre portée au sol, sous l'anneau. */
+  .relief3d [data-defilant='courbe'] .defilant-piste::after {
+    content: '';
+    position: absolute;
+    inset: auto 10% 0;
+    height: 3rem;
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.45), transparent);
+    pointer-events: none;
+  }
+
+  .relief3d [data-defilant='courbe'] .defilant-carte {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-left: calc(var(--carte) / -2);
+    transition: none;
+    backface-visibility: hidden;
+  }
+
+  /* Lumière : les cartes tournées vers l'ombre s'assombrissent (--ombre, JS). */
+  .relief3d [data-defilant='courbe'] .defilant-carte::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 1rem;
+    background: rgb(20 20 24 / var(--ombre, 0));
+    pointer-events: none;
+  }
+
+  .relief3d [data-defilant='courbe'] .defilant-piste.est-saisie {
+    cursor: grabbing;
+  }
+
   /* Packaging : un rayon, tous les produits à la même hauteur. */
   [data-defilant='rayon'] {
     --h: 15rem;
@@ -238,7 +304,7 @@
   }
 
   /* Marge droite : les affiches du dessous dépassent sur le côté. */
-  [data-defilant='pile'] .defilant-piste.est-pile {
+  .defilants [data-defilant='pile'] .defilant-piste {
     display: grid;
     margin: 0;
     padding: 0 3.5rem 1rem 0;
@@ -246,15 +312,15 @@
     touch-action: pan-y;
   }
 
-  .est-pile .defilant-carte {
+  .defilants [data-defilant='pile'] .defilant-carte {
     grid-area: 1 / 1;
     width: 100%;
     transform-origin: 50% 90%;
     will-change: transform;
   }
 
-  .est-pile .defilant-carte:not(.est-dessus) figcaption,
-  .est-eventail .defilant-carte:not(.est-dessus) figcaption {
+  .defilants [data-defilant='pile'] .defilant-carte:not(.est-dessus) figcaption,
+  .defilants [data-defilant='eventail'] .defilant-carte:not(.est-dessus) figcaption {
     opacity: 0;
   }
 
@@ -263,7 +329,7 @@
     width: min(70vw, 22rem);
   }
 
-  [data-defilant='eventail'] .defilant-piste.est-eventail {
+  .defilants [data-defilant='eventail'] .defilant-piste {
     display: grid;
     justify-items: center;
     margin: 0;
@@ -273,24 +339,24 @@
     touch-action: pan-y;
   }
 
-  .est-eventail .defilant-carte {
+  .defilants [data-defilant='eventail'] .defilant-carte {
     grid-area: 1 / 1;
     /* Pivot loin sous la carte : les voisines s'ouvrent en arc. */
     transform-origin: 50% 180%;
     will-change: transform;
   }
 
-  .est-eventail .defilant-carte:not(.est-dessus) {
+  .defilants [data-defilant='eventail'] .defilant-carte:not(.est-dessus) {
     cursor: pointer;
   }
 
   @media (min-width: 48rem) {
-    [data-defilant='pile'] .defilant-piste.est-pile {
+    .defilants [data-defilant='pile'] .defilant-piste {
       padding-right: 0;
     }
 
     /* Sans JS, la rangée reste dans sa colonne, sans passer sous l'encart. */
-    [data-defilant='pile'] .defilant-piste:not(.est-pile) {
+    :root:not(.defilants) [data-defilant='pile'] .defilant-piste {
       margin-right: 0;
       padding-right: 0;
     }
@@ -305,6 +371,18 @@
 .anime [data-revele],
 .anime [data-hero] {
   opacity: 0;
+}
+
+/* Reflet de lumière sur une pièce en relief (position suivie par relief.ts). */
+.reflet {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  background: radial-gradient(circle at var(--rx, 50%) var(--ry, 30%), rgb(255 248 235 / 0.32), transparent 55%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
 }
 
 /* Bandeau défilant du pied de page (CSS pur, mis en pause au survol). */

@@ -46,16 +46,22 @@ const apercuUrl = new URL(apercu.src, site).href;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!--
       Masque les éléments animés avant le premier rendu, sauf si le visiteur
-      réduit les animations. Filet : si le module d'animation ne s'est pas
-      lancé après 2,5 s, tout redevient visible.
+      réduit les animations, et dispose les défilants (pile, éventail, anneau).
+      Filet : si un module ne s'est pas lancé après 2,5 s, sa classe est
+      retirée et le contenu revient à sa forme simple, visible.
     -->
     <script is:inline>
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('anime');
+      (function () {
+        var html = document.documentElement;
+        var mouvement = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // Défilants (pile, éventail, anneau 3D) disposés dès le premier rendu.
+        html.classList.add('defilants');
+        if (mouvement) html.classList.add('anime', 'relief3d');
         setTimeout(function () {
-          if (!window.__animationsPretes) document.documentElement.classList.remove('anime');
+          if (!window.__animationsPretes) html.classList.remove('anime');
+          if (!window.__defilantsPrets) html.classList.remove('defilants', 'relief3d');
         }, 2500);
-      }
+      })();
     </script>
 
     {
@@ -104,6 +110,7 @@ const apercuUrl = new URL(apercu.src, site).href;
       // avant que les animations ne mesurent les positions de déclenchement.
       import '../scripts/defilants';
       import '../scripts/animations';
+      import '../scripts/relief';
       import '../scripts/visionneuse';
       import '../scripts/menu';
     </script>

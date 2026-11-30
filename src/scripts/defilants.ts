@@ -1,8 +1,9 @@
 // Défilants : trois façons de feuilleter une série d'œuvres.
 //
-// - « courbe » (logos) : la rangée se creuse comme un écran incurvé ; les
-//   cartes du centre reculent, celles des bords avancent ; la carte survolée
-//   (au doigt : celle du centre) revient à plat, à sa taille normale.
+// - « courbe » (logos) : un anneau 3D vu de l'intérieur ; on le fait tourner
+//   au doigt ou à la souris, il file sur son élan puis se cale sur un logo.
+//   Les logos de face reculent, ceux des côtés avancent et s'assombrissent ;
+//   le logo survolé (au doigt : celui de face) vient à plat, en avant.
 // - « rayon » (packaging) : un rayon de produits à la même hauteur ; chaque
 //   produit s'incline sous le pointeur.
 // - « pile » (affiches) : un paquet d'affiches ; on chasse celle du dessus
@@ -17,6 +18,14 @@
 import { gsap } from 'gsap';
 
 const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const relief = document.documentElement.classList.contains('relief3d');
+
+declare global {
+  interface Window {
+    __defilantsPrets?: boolean;
+  }
+}
+window.__defilantsPrets = true;
 const survol = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const SEUIL_GLISSE = 6;
 
@@ -147,66 +156,162 @@ function rangee(d: Defilant, alignement: 'center' | 'start', effet?: () => void)
 }
 
 /**
- * Écran incurvé vers l'intérieur : on regarde la rangée depuis le creux d'un
- * cylindre. Les cartes du centre reculent (plus petites), celles des bords
- * avancent et se tournent vers le centre. La carte survolée (ou, au doigt,
- * celle du centre) revient à plat, à sa taille normale.
+ * Anneau 3D : les cartes sont posées à l'intérieur d'un cylindre de rayon R,
+ * dont le centre est placé entre le visiteur et le fond de la scène. Les
+ * cartes de face sont donc plus loin que celles des côtés : l'anneau se
+ * creuse. Une seule grandeur évolue, l'angle de rotation de l'anneau.
  */
-function courbe(d: Defilant) {
+function anneau(d: Defilant) {
   const { piste, cartes } = d;
-  const PERSPECTIVE = 1000;
-  const PROFONDEUR = 380;
-  const AVANCEE = 110;
+  const n = cartes.length;
+  const pas = 360 / n;
+  const etat = { angle: 0 };
   let survolee: HTMLElement | null = null;
+  let rayon = 0;
+  let decalage = 0;
+  let degresParPixel = 0;
 
-  // Une seule perspective pour toute la rangée, son point de fuite suivant le
-  // centre de la zone visible : les cartes du fond se resserrent vers lui.
-  piste.style.perspective = `${PERSPECTIVE}px`;
-
-  const courber = () => {
-    const centre = piste.scrollLeft + piste.clientWidth / 2;
-    piste.style.perspectiveOrigin = `${piste.clientWidth / 2}px 50%`;
-    const demiLargeur = piste.clientWidth / 2;
-    let auCentre = cartes[0];
-    cartes.forEach((carte) => {
-      const ecart = carte.offsetLeft + carte.offsetWidth / 2 - centre;
-      if (Math.abs(ecart) < Math.abs(auCentre.offsetLeft + auCentre.offsetWidth / 2 - centre)) auCentre = carte;
-      carte.dataset.ecart = String(ecart);
-    });
-    const active = survol ? survolee : auCentre;
-    cartes.forEach((carte) => {
-      const ecart = Number(carte.dataset.ecart);
-      if (carte === active) {
-        carte.style.transform = 'none';
-        carte.style.zIndex = '20';
-        return;
-      }
-      const e = Math.max(-1.3, Math.min(1.3, ecart / demiLargeur));
-      // Centre au fond, bords en avant : la rangée se creuse comme un écran incurvé.
-      const z = -PROFONDEUR * Math.max(0, 1 - e * e) + AVANCEE * Math.min(1, e * e);
-      carte.style.transform = `translateZ(${z.toFixed(1)}px) rotateY(${(-e * 38).toFixed(2)}deg)`;
-      carte.style.zIndex = String(10 - Math.round(Math.abs(e) * 5));
-    });
+  const mesurer = () => {
+    const largeur = cartes[0].offsetWidth;
+    // Rayon : les cartes se touchent presque sur le cercle.
+    rayon = (largeur * 1.12 * n) / (2 * Math.PI);
+    // Centre de l'anneau en avant de la scène : la carte de face recule à ~80 %.
+    decalage = rayon - 0.25 * 1100;
+    degresParPixel = pas / (largeur * 1.1);
   };
 
-  if (!reduit && survol) {
-    cartes.forEach((carte) => {
+  const normaliser = (a: number) => ((((a + 180) % 360) + 360) % 360) - 180;
+  const indexDeFace = () => ((Math.round(etat.angle / pas) % n) + n) % n;
+
+  const dessiner = () => {
+    const face = indexDeFace();
+    const active = survol ? survolee : cartes[face];
+    cartes.forEach((carte, i) => {
+      // Angle de la carte vu du visiteur ; négatif : à droite (sens de lecture).
+      const a = -normaliser(i * pas - etat.angle);
+      const visible = Math.abs(a) < 95;
+      carte.style.visibility = visible ? 'visible' : 'hidden';
+      if (!visible) return;
+      const enAvant = carte === active && Math.abs(a) < pas * 0.75;
+      carte.style.transform =
+        `translateY(-50%) translateZ(${decalage.toFixed(1)}px) rotateY(${a.toFixed(2)}deg) translateZ(${(-rayon).toFixed(1)}px)` +
+        (carte === active ? ` rotateY(${(-a).toFixed(2)}deg) translateZ(${enAvant ? 90 : 60}px)` : '');
+      carte.style.setProperty('--ombre', carte === active ? '0' : Math.min(0.65, (Math.abs(a) / 90) * 0.75 + 0.1).toFixed(2));
+      carte.style.zIndex = String(carte === active ? 200 : 100 - Math.round(Math.abs(a)));
+    });
+    afficherPosition(d, face, face / (n - 1));
+  };
+
+  const tourner = (cible: number, duree = 0.9) =>
+    gsap.to(etat, { angle: cible, duration: duree, ease: 'expo.out', onUpdate: dessiner, overwrite: true });
+  const caler = (angle: number) => tourner(Math.round(angle / pas) * pas);
+  const aller = (i: number) => {
+    // Chemin le plus court vers la carte i.
+    const ecart = normaliser(i * pas - etat.angle);
+    tourner(etat.angle + ecart);
+  };
+
+  d.precedent?.addEventListener('click', () => aller(indexDeFace() - 1));
+  d.suivant?.addEventListener('click', () => aller(indexDeFace() + 1));
+  if (d.precedent) d.precedent.disabled = false;
+  if (d.suivant) d.suivant.disabled = false;
+  d.racine.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') aller(indexDeFace() + 1);
+    if (e.key === 'ArrowLeft') aller(indexDeFace() - 1);
+  });
+
+  cartes.forEach((carte, i) => {
+    carte.addEventListener('focusin', () => {
+      survolee = carte;
+      aller(i);
+    });
+    if (survol) {
       carte.addEventListener('pointerenter', () => {
-        if (piste.classList.contains('est-saisie')) return;
+        if (saisie) return;
         survolee = carte;
-        courber();
+        dessiner();
       });
       carte.addEventListener('pointerleave', () => {
         if (survolee === carte) survolee = null;
-        courber();
+        dessiner();
       });
-      carte.addEventListener('focusin', () => {
-        survolee = carte;
-        courber();
-      });
-    });
-  }
-  rangee(d, 'center', reduit ? undefined : courber);
+    }
+  });
+
+  // Glisser : l'anneau suit le doigt, puis file sur son élan et se cale.
+  let saisie = false;
+  let glisse = false;
+  let dernierX = 0;
+  let dernierT = 0;
+  let vitesse = 0;
+  piste.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    saisie = true;
+    glisse = false;
+    dernierX = e.clientX;
+    dernierT = performance.now();
+    vitesse = 0;
+    gsap.killTweensOf(etat);
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!saisie) return;
+    const dx = e.clientX - dernierX;
+    if (!glisse && Math.abs(dx) < SEUIL_GLISSE) return;
+    if (!glisse) {
+      glisse = true;
+      piste.classList.add('est-saisie');
+      survolee = null;
+    }
+    const t = performance.now();
+    vitesse = (-dx * degresParPixel) / Math.max(1, t - dernierT);
+    etat.angle -= dx * degresParPixel;
+    dernierX = e.clientX;
+    dernierT = t;
+    dessiner();
+  });
+  const relacher = () => {
+    if (!saisie) return;
+    saisie = false;
+    piste.classList.remove('est-saisie');
+    if (glisse) caler(etat.angle + vitesse * 260);
+  };
+  window.addEventListener('pointerup', relacher);
+  window.addEventListener('pointercancel', relacher);
+  piste.addEventListener('dragstart', (e) => e.preventDefault());
+  bloquerClicApresGlisse(piste, () => {
+    const v = glisse;
+    glisse = false;
+    return v;
+  });
+
+  // Pavé tactile : un geste horizontal fait tourner l'anneau, sans voler le défilement vertical.
+  let attenteCalage = 0;
+  piste.addEventListener(
+    'wheel',
+    (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      gsap.killTweensOf(etat);
+      etat.angle += e.deltaX * degresParPixel;
+      dessiner();
+      clearTimeout(attenteCalage);
+      attenteCalage = window.setTimeout(() => caler(etat.angle), 140);
+    },
+    { passive: false },
+  );
+
+  window.addEventListener('resize', () => {
+    mesurer();
+    dessiner();
+  });
+  mesurer();
+  dessiner();
+}
+
+/** Logos : anneau 3D, ou simple rangée si le visiteur réduit les animations. */
+function courbe(d: Defilant) {
+  if (relief) anneau(d);
+  else rangee(d, 'center');
 }
 
 /** Rayon : le produit sous le pointeur s'incline vers lui et se soulève. */

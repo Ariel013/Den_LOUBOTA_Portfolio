@@ -1,7 +1,7 @@
 ---
 // Commandes d'un défilant : précédent, position, progression, suivant.
-// Rendues masquées : sans JavaScript, le défilement au doigt ou à la molette
-// suffit ; le module src/scripts/defilants.ts les révèle.
+// Masquées sans JavaScript (le défilement au doigt ou à la molette suffit) ;
+// la classe .defilants posée par le <head> les affiche dès le premier rendu.
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import type { Langue } from '../lib/contenu';
@@ -22,12 +22,12 @@ const bouton = [
 ];
 ---
 
-<div data-commandes hidden class:list={['flex items-center gap-4', classe]}>
+<div data-commandes class:list={['commandes', classe]}>
   <button type="button" data-precedent aria-label={t.precedent} class:list={bouton}>
     <ArrowLeft size={20} aria-hidden="true" />
   </button>
   <p class="font-affiche text-lg tabular-nums" aria-live="polite">
-    <span data-position>01</span><span class:list={[sombre ? 'text-creme/40' : 'text-anthracite/40']}> / {String(total).padStart(2, '0')}</span>
+    <span data-position>01</span><span class:list={[sombre ? 'text-creme/65' : 'text-anthracite/65']}> / {String(total).padStart(2, '0')}</span>
   </p>
   <span class:list={['relative h-px flex-1', sombre ? 'bg-creme/15' : 'bg-anthracite/15']} aria-hidden="true">
     <span data-progression class="absolute inset-y-0 left-0 w-full origin-left scale-x-0 bg-or"></span>
