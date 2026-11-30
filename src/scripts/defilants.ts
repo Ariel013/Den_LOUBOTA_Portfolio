@@ -4,8 +4,8 @@
 //   au doigt ou à la souris, il file sur son élan puis se cale sur un logo.
 //   Les logos de face reculent, ceux des côtés avancent et s'assombrissent ;
 //   le logo survolé (au doigt : celui de face) vient à plat, en avant.
-// - « rayon » (packaging) : un rayon de produits à la même hauteur ; chaque
-//   produit s'incline sous le pointeur.
+// - « rayon » (packaging) : un rayon de produits à la même hauteur, qu'on
+//   tire comme une étagère.
 // - « pile » (affiches) : un paquet d'affiches ; on chasse celle du dessus
 //   d'un glissement ou d'un bouton, la suivante apparaît.
 // - « eventail » (flyers) : les flyers s'ouvrent en arc comme des cartes en
@@ -314,26 +314,9 @@ function courbe(d: Defilant) {
   else rangee(d, 'center');
 }
 
-/** Rayon : le produit sous le pointeur s'incline vers lui et se soulève. */
+/** Rayon : produits à hauteur constante ; leur relief au survol vient de relief.ts. */
 function rayon(d: Defilant) {
   rangee(d, 'start');
-  if (reduit || !survol) return;
-  d.cartes.forEach((carte) => {
-    const vignette = carte.querySelector<HTMLElement>('.vignette');
-    if (!vignette) return;
-    carte.addEventListener('pointermove', (e) => {
-      if (d.piste.classList.contains('est-saisie')) return;
-      const r = vignette.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      vignette.style.transform = `translateY(-10px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 12).toFixed(2)}deg)`;
-      vignette.style.boxShadow = `${(-x * 24).toFixed(0)}px 28px 40px -18px rgb(0 0 0 / 0.55)`;
-    });
-    carte.addEventListener('pointerleave', () => {
-      vignette.style.transform = '';
-      vignette.style.boxShadow = '';
-    });
-  });
 }
 
 // --- Pile d'affiches ---------------------------------------------------------
