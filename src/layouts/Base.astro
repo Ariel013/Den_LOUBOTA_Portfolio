@@ -100,6 +100,9 @@ const apercuUrl = new URL(apercu.src, site).href;
   <body class="overflow-x-clip">
     <slot />
     <script>
+      // Les défilants d'abord : ils changent la mise en page (pile, éventail)
+      // avant que les animations ne mesurent les positions de déclenchement.
+      import '../scripts/defilants';
       import '../scripts/animations';
       import '../scripts/visionneuse';
       import '../scripts/menu';
