@@ -51,9 +51,9 @@ const { travaux, travauxIntro } = contenu;
             </header>
 
             {section.disposition === 'logos' && (
-              <div class="mt-14 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-8 [&>*]:break-inside-avoid">
+              <div class="carrousel mt-14">
                 {section.projets.map((projet, i) => (
-                  <Oeuvre {...commun} projet={projet} numero={i + 1} sizes="(min-width: 64rem) 25rem, (min-width: 40rem) 45vw, 90vw" />
+                  <Oeuvre {...commun} projet={projet} numero={i + 1} sizes="(min-width: 64rem) 25rem, (min-width: 48rem) 45vw, 82vw" />
                 ))}
                 {section.note && (
                   <div data-revele="bloc" class="rounded-2xl bg-or p-8 text-encre">
