@@ -133,6 +133,57 @@
       width: min(100% - 5rem, 78rem);
     }
   }
+
+  /*
+    Carrousel des logos : sur petit écran, une rangée qui défile au doigt,
+    une carte à la fois et le bord de la suivante visible, pour montrer qu'on
+    peut glisser. Défilement natif (scroll-snap) : marche sans JavaScript.
+    À partir de 48rem, la grille en colonnes reprend.
+  */
+  .carrousel {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    /* Déborde du conteneur jusqu'aux bords de l'écran. */
+    margin-inline: -1.25rem;
+    padding: 0 1.25rem 0.5rem;
+    scroll-padding-inline: 1.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .carrousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carrousel > * {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 48rem) {
+    .carrousel {
+      display: block;
+      columns: 2;
+      column-gap: 1.25rem;
+      margin-inline: 0;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .carrousel > * {
+      margin-bottom: 2rem;
+      break-inside: avoid;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .carrousel {
+      columns: 3;
+    }
+  }
 }
 
 /*

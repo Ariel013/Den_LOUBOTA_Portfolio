@@ -1,5 +1,5 @@
 ---
-import PenTool from '@lucide/astro/icons/pen-tool';
+import Marque from './Marque.astro';
 import { contenu, type Langue } from '../lib/contenu';
 import { accueil, interfaceEn } from '../i18n/interface';
 
@@ -28,7 +28,7 @@ const liens = [
   <div class="conteneur flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
     <a href={accueil(langue)} class="flex items-center gap-3" data-hero="marque">
       <span class="grid size-10 place-items-center rounded-xl bg-anthracite text-or">
-        <PenTool size={20} stroke-width={1.8} aria-hidden="true" />
+        <Marque class="h-7 w-auto" />
       </span>
       <span class="leading-tight">
         <span class="block text-[0.95rem] font-bold tracking-[0.16em] uppercase">{contenu.identite.nom}</span>
