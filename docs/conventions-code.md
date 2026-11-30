@@ -42,6 +42,8 @@ outils en anglais (`props`, `sizes`, `srcset`).
   profondeur, comme les œuvres). Pièces maîtresses : `data-relief="amplitude"`,
   couches `data-profondeur="z"`. Une nouvelle carte sans ces attributs casse
   l'homogénéité.
+- Univers des logiciels : `data-univers`, astres `data-astre` ; positions par
+  `src/lib/univers.ts`, la même fonction côté rendu et côté animation.
 - Classes posées par le `<head>` : `.defilants` (JS actif) et `.relief3d`
   (animations permises) ; toute disposition JS se décrit en CSS sous ces
   classes pour être en place au premier rendu (pas de saut de mise en page).
