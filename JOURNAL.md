@@ -32,6 +32,14 @@ Carte des documents : `CLAUDE.md` (règles), `A-FAIRE.md` (hors code),
 
 ## 📓 Journal des sessions (plus récent en haut)
 
+### 2026-11-30 (nuit, retours mobile) — Services, vitrine, processus, chiffres
+Mobile : services en grille 2 × 3 (cartes compactes) ; vitrine du packaging
+avec cartes plus étroites et voisines rapprochées, visibles comme au bureau ;
+processus en une étape par ligne (icône à gauche, fil pointillé). Chiffres :
+le flyer Glow & Move n'est plus recadré par la parallaxe, il s'affiche entier
+en carte 3D. Corrigé : la page débordait de 29 px à 375 px (titres qui
+glissent, anneau) ; chaque section rogne désormais son dépassement.
+
 ### 2026-11-30 (nuit, fin) — Titres animés, PORTFOLIO réduit
 Titre d'accueil réduit d'environ 9 %. Grands titres : lettres qui basculent
 une à une hors de leur fente, puis deux lignes qui glissent en sens contraire
@@ -90,6 +98,12 @@ entière défilée 400 Ko ; JavaScript total 51 Ko compressé.
 Non vérifié : rendu sur un vrai téléphone, Safari/iOS, comportement en ligne.
 
 ## 🎓 Leçons apprises
+
+### Mesurer la largeur de page dès le chargement, pas seulement après défilement (2026-11-30)
+Les titres qui glissent élargissaient la page à 404 px sur un écran de 375 :
+le téléphone dézoome alors tout le site. L'audit mesurait après défilement et
+ne l'avait pas vu. Règle : vérifier `scrollWidth` au chargement ET après
+défilement ; toute section rogne son dépassement horizontal (`overflow-x: clip`).
 
 ### Un clip-path laissé en place rogne l'ombre en carré (2026-11-30)
 Le portrait de l'accueil montrait des coins gris carrés sous ses angles arrondis.

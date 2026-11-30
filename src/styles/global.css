@@ -42,6 +42,14 @@
 }
 
 @layer base {
+  /*
+    Chaque section rogne ce qui dépasse en largeur (titres qui glissent,
+    anneau 3D, éventail) : sur mobile, un dépassement élargit toute la page.
+  */
+  section {
+    overflow-x: clip;
+  }
+
   html {
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
@@ -283,8 +291,9 @@
     reflète. Défilement natif (doigt, pavé tactile à deux doigts, molette) ;
     les rotations sont calculées d'après la position (JS).
   */
+  /* Sur mobile, cartes plus étroites : les voisines restent visibles de profil. */
   [data-defilant='vitrine'] {
-    --carte: min(72vw, 24rem);
+    --carte: min(56vw, 24rem);
   }
 
   [data-defilant='vitrine'] .defilant-piste {
