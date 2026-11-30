@@ -40,18 +40,68 @@ if (reduit) {
     .fromTo('[data-hero="pastille"]', { autoAlpha: 1, scaleX: 0 }, { scaleX: 1, duration: 0.9, transformOrigin: 'left center' }, '<0.1')
     .fromTo('[data-hero="ligne"]', { autoAlpha: 1, yPercent: 105 }, { yPercent: 0, stagger: 0.12 }, '<0.25')
     .fromTo('[data-hero="point"]', { autoAlpha: 0, scale: 0 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: 'back.out(3)' }, '-=0.6')
-    .fromTo('[data-hero="portrait"]', { autoAlpha: 1, clipPath: 'inset(100% 0% 0% 0% round 1.75rem)' }, { clipPath: 'inset(0% 0% 0% 0% round 1.75rem)', duration: 1.4 }, 0.35)
+    .fromTo('[data-hero="portrait"]', { autoAlpha: 1, clipPath: 'inset(100% 0% 0% 0% round 1.75rem)' }, { clipPath: 'inset(0% 0% 0% 0% round 1.75rem)', duration: 1.4, clearProps: 'clipPath' }, 0.35)
     .fromTo('[data-hero="aplat"]', { autoAlpha: 0, x: 40, y: 40 }, { autoAlpha: 1, x: 0, y: 0, duration: 1.2 }, 0.7)
     .fromTo('[data-hero="suite"]', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, stagger: 0.08 }, 0.9);
 
-  // --- Titres de section : chaque ligne monte depuis sa fente ---------------
+  // --- Grands titres : les lettres basculent une à une hors de leur fente ---
+  // Chaque ligne est découpée en mots puis en lettres. Le texte reste lu d'un
+  // seul tenant par les lecteurs d'écran (copie masquée), les lettres sont
+  // décoratives. Ensuite, au défilement, les deux lignes glissent en sens
+  // contraire, comme deux bandes d'affiche.
+  const decouper = (ligne: HTMLElement) => {
+    const texte = ligne.textContent ?? '';
+    const lu = document.createElement('span');
+    lu.className = 'sr-only';
+    lu.textContent = texte;
+    const vu = document.createElement('span');
+    vu.setAttribute('aria-hidden', 'true');
+    texte.split(/(\s+)/).forEach((morceau) => {
+      if (/^\s+$/.test(morceau)) {
+        vu.append(document.createTextNode(' '));
+        return;
+      }
+      if (!morceau) return;
+      const mot = document.createElement('span');
+      mot.className = 'mot';
+      for (const caractere of morceau) {
+        const lettre = document.createElement('span');
+        lettre.className = 'lettre';
+        lettre.textContent = caractere;
+        mot.append(lettre);
+      }
+      vu.append(mot);
+    });
+    ligne.replaceChildren(lu, vu);
+    return Array.from(vu.querySelectorAll<HTMLElement>('.lettre'));
+  };
+
   gsap.utils.toArray<HTMLElement>('[data-revele="titre"]').forEach((titre) => {
     gsap.set(titre, { autoAlpha: 1 });
+    const lignes = Array.from(titre.querySelectorAll<HTMLElement>('[data-ligne]'));
+    const lettres = lignes.flatMap(decouper);
+    gsap.set(lignes, { transformPerspective: 600 });
     gsap.fromTo(
-      titre.querySelectorAll('[data-ligne]'),
-      { yPercent: 105 },
-      { yPercent: 0, stagger: 0.1, scrollTrigger: { trigger: titre, start: 'top 88%' } },
+      lettres,
+      { yPercent: 110, rotationX: -80, autoAlpha: 0, transformOrigin: '50% 100%' },
+      {
+        yPercent: 0,
+        rotationX: 0,
+        autoAlpha: 1,
+        duration: 1,
+        stagger: 0.028,
+        scrollTrigger: { trigger: titre, start: 'top 88%' },
+      },
     );
+    lignes.forEach((ligne, i) => {
+      const fente = ligne.closest<HTMLElement>('.fente') ?? ligne;
+      const sens = i % 2 === 0 ? 1 : -1;
+      gsap.fromTo(
+        fente,
+        { x: sens * 28 },
+        { x: -sens * 28, ease: 'none', scrollTrigger: { trigger: titre, start: 'top bottom', end: 'bottom top', scrub: true } },
+      );
+    });
   });
 
   // --- Blocs : montée douce, par lots ---------------------------------------
