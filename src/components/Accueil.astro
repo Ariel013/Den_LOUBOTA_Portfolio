@@ -50,14 +50,15 @@ const portrait = image(identite.portrait.image);
       <span data-hero="suite" class="trait-or mt-4 w-24!" aria-hidden="true"></span>
     </div>
 
-    <div class="relative mx-auto w-full max-w-md pr-5 pb-5 lg:mr-10 lg:ml-auto">
+    <div data-relief="9" class="relative mx-auto w-full max-w-md pr-5 pb-5 lg:mr-10 lg:ml-auto">
       <div
         data-hero="aplat"
+        data-profondeur="-50"
         class="absolute top-16 right-0 bottom-0 left-16 rounded-[1.75rem] bg-or"
         aria-hidden="true"
       >
       </div>
-      <figure data-hero="portrait" class="relative overflow-hidden rounded-[1.75rem] bg-anthracite shadow-2xl shadow-encre/25">
+      <figure data-hero="portrait" data-profondeur="35" class="relative overflow-hidden rounded-[1.75rem] bg-anthracite shadow-2xl shadow-encre/25">
         <Picture
           src={portrait}
           alt={identite.portrait.alt[langue]}

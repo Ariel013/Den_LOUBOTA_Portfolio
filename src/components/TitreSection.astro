@@ -8,17 +8,19 @@ interface Props {
   ligne2?: string;
   /** Fond sombre : première ligne en sable, seconde en or. */
   sombre?: boolean;
+  /** Fond sable : l'or pur n'y atteint pas 3:1 ; numéro en encre, seconde ligne en or foncé. */
+  surSable?: boolean;
   taille?: 'lg' | 'md';
   class?: string;
 }
 
-const { id, numero, ligne1, ligne2, sombre = false, taille = 'lg', class: classe } = Astro.props;
+const { id, numero, ligne1, ligne2, sombre = false, surSable = false, taille = 'lg', class: classe } = Astro.props;
 ---
 
 <div class={classe}>
   {
     numero && (
-      <p class:list={['etiquette mb-4 tabular-nums', sombre ? 'text-or-clair' : 'text-or-texte']}>({numero})</p>
+      <p class:list={['etiquette mb-4 tabular-nums', sombre ? 'text-or-clair' : surSable ? 'text-encre' : 'text-or-texte']}>({numero})</p>
     )
   }
   <h2
@@ -34,7 +36,7 @@ const { id, numero, ligne1, ligne2, sombre = false, taille = 'lg', class: classe
     {
       ligne2 && (
         <span class="fente">
-          <span data-ligne class="block text-or">{ligne2}</span>
+          <span data-ligne class:list={['block', surSable ? 'text-or-texte' : 'text-or']}>{ligne2}</span>
         </span>
       )
     }

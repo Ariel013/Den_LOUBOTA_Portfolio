@@ -32,6 +32,16 @@ Carte des documents : `CLAUDE.md` (règles), `A-FAIRE.md` (hors code),
 
 ## 📓 Journal des sessions (plus récent en haut)
 
+### 2026-11-30 (soir) — Audit front et relief 3D
+Audit Playwright + axe (375 et 1440 px). Corrigé : saut de mise en page au
+bureau (CLS 0,669 → 0,002, cause : pile et éventail disposés par JS après le
+premier rendu), contrastes (or-texte assombri à #8a520c, titre du projet à
+l'honneur sur sable, compteurs des défilants), cibles tactiles (langue, menu,
+téléphone, e-mail, haut de page à 44 px). Relief 3D en CSS : logos en anneau
+qu'on fait tourner, portrait et affiche du projet à l'honneur qui pivotent
+vers la souris (au doigt : au défilement). Option WebGL (souhait de Den) non
+faite : nouvelle dépendance, décision en attente.
+
 ### 2026-11-30 (suite) — Retours de Den : contenu complété, grilles pilotées par le format
 Logos en carrousel sur mobile (scroll-snap natif). Réponses de Den intégrées :
 réseaux retirés du schéma, CV téléchargeable, 12 visuels ajoutés, signe Moz Art
