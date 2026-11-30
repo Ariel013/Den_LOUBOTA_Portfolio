@@ -36,7 +36,7 @@
 
   --ease-sortie: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --text-affiche-xl: clamp(4.5rem, 3rem + 9vw, 11rem);
+  --text-affiche-xl: clamp(4.1rem, 2.75rem + 8.1vw, 10rem);
   --text-affiche-lg: clamp(3rem, 2rem + 5.5vw, 7rem);
   --text-affiche-md: clamp(2.5rem, 1.8rem + 3.2vw, 4.5rem);
 }
@@ -101,6 +101,17 @@
   /* Petit trait or sous les titres, repris du PDF. */
   /* Fente de révélation d'une ligne de titre : marge haute pour les accents
      des capitales (É, À), compensée pour ne pas décaler la mise en page. */
+  /* Lettre d'un grand titre animé (découpé par animations.ts). */
+  .lettre {
+    display: inline-block;
+    backface-visibility: hidden;
+  }
+
+  .mot {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
   .fente {
     display: block;
     overflow: hidden;
