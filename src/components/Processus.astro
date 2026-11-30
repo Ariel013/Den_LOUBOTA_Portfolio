@@ -17,7 +17,8 @@ const t = interfaceEn(langue);
   <div class="conteneur relative">
     <TitreSection id="titre-processus" numero="04" ligne1={t.processusTitre[0]} ligne2={t.processusTitre[1]} sombre />
 
-    <ol class="relative mt-16 grid gap-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-8">
+    <ol class="relative mt-12 grid gap-8 sm:mt-16 sm:grid-cols-2 sm:gap-12 lg:mt-20 lg:grid-cols-4 lg:gap-8">
+      <span class="absolute top-6 bottom-6 left-6 w-px border-l border-dashed border-or/60 sm:hidden" aria-hidden="true"></span>
       <span
         class="absolute top-6 right-0 left-6 hidden h-px border-t border-dashed border-or/60 lg:block"
         data-trace
@@ -25,13 +26,13 @@ const t = interfaceEn(langue);
       ></span>
       {
         contenu.processus.map((etape, i) => (
-          <li data-revele="bloc" class="relative">
-            <span data-carte3d class="relative grid size-12 place-items-center overflow-hidden rounded-lg bg-or text-encre">
+          <li data-revele="bloc" class="relative grid grid-cols-[3rem_1fr] gap-x-5 sm:block">
+            <span data-carte3d class="relative row-span-4 grid size-12 place-items-center overflow-hidden rounded-lg bg-or text-encre">
               <Icone nom={etape.icone} taille={22} />
             </span>
-            <p class="mt-6 font-affiche text-sm text-or-clair tabular-nums">{String(i + 1).padStart(2, '0')}</p>
-            <h3 class="mt-1 font-affiche text-3xl tracking-wide uppercase">{etape.titre[langue]}</h3>
-            <p class="mt-3 max-w-[32ch] text-creme/75">{etape.description[langue]}</p>
+            <p class="font-affiche text-sm text-or-clair tabular-nums sm:mt-6">{String(i + 1).padStart(2, '0')}</p>
+            <h3 class="mt-1 font-affiche text-2xl tracking-wide uppercase sm:text-3xl">{etape.titre[langue]}</h3>
+            <p class="mt-1.5 max-w-[32ch] text-creme/75 sm:mt-3">{etape.description[langue]}</p>
           </li>
         ))
       }

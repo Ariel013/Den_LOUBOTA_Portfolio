@@ -93,13 +93,15 @@ if (reduit) {
         scrollTrigger: { trigger: titre, start: 'top 88%' },
       },
     );
+    // Glissement proportionné à l'écran : sur mobile, la marge latérale est étroite.
+    const glisse = Math.min(28, window.innerWidth * 0.03);
     lignes.forEach((ligne, i) => {
       const fente = ligne.closest<HTMLElement>('.fente') ?? ligne;
       const sens = i % 2 === 0 ? 1 : -1;
       gsap.fromTo(
         fente,
-        { x: sens * 28 },
-        { x: -sens * 28, ease: 'none', scrollTrigger: { trigger: titre, start: 'top bottom', end: 'bottom top', scrub: true } },
+        { x: sens * glisse },
+        { x: -sens * glisse, ease: 'none', scrollTrigger: { trigger: titre, start: 'top bottom', end: 'bottom top', scrub: true } },
       );
     });
   });
