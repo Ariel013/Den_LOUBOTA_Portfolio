@@ -266,30 +266,33 @@
     cursor: grabbing;
   }
 
-  /* Packaging : un rayon, tous les produits à la même hauteur. */
-  [data-defilant='rayon'] {
-    --h: 15rem;
+  /*
+    Packaging : une vitrine en 3D. Le produit du centre fait face ; les autres
+    pivotent sur le côté et se serrent derrière lui, posés sur un sol qui les
+    reflète. Défilement natif (doigt, pavé tactile à deux doigts, molette) ;
+    les rotations sont calculées d'après la position (JS).
+  */
+  [data-defilant='vitrine'] {
+    --carte: min(72vw, 24rem);
   }
 
-  [data-defilant='rayon'] .defilant-piste {
-    align-items: flex-start;
-    scroll-snap-type: x proximity;
+  [data-defilant='vitrine'] .defilant-piste {
+    gap: 1rem;
+    padding-block: 2.5rem 4rem;
+    padding-inline: calc(50vw - var(--carte) / 2);
+    perspective: 1200px;
   }
 
-  /* Une étiquette très longue est plafonnée à l'écran (et y perd en hauteur). */
-  [data-defilant='rayon'] .defilant-carte {
-    width: min(85vw, var(--h) * var(--r, 0.75));
-    perspective: 900px;
+  [data-defilant='vitrine'] .defilant-carte {
+    width: var(--carte);
+    scroll-snap-align: center;
+    transform-origin: 50% 50%;
+    will-change: transform;
   }
 
-  [data-defilant='rayon'] .defilant-encart {
-    width: min(78vw, 19rem);
-  }
-
-  @media (min-width: 48rem) {
-    [data-defilant='rayon'] {
-      --h: 21rem;
-    }
+  /* Reflet au sol (Chrome, Edge, Safari ; ignoré ailleurs). */
+  .relief3d [data-defilant='vitrine'] .vignette {
+    -webkit-box-reflect: below 6px linear-gradient(transparent 62%, rgb(0 0 0 / 0.28));
   }
 
   /* Affiches : sans JS, une rangée ; avec JS, une pile de cartes. */
