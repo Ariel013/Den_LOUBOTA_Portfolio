@@ -348,11 +348,15 @@ function vitrine(d: Defilant) {
   const poser = () => {
     const centre = piste.scrollLeft + piste.clientWidth / 2;
     const pasCarte = cartes.length > 1 ? cartes[1].offsetLeft - cartes[0].offsetLeft : 1;
+    // Écran étroit : les voisines immédiates se rapprochent du centre pour
+    // rester dans l'écran, comme sur ordinateur où la place le permet.
+    const rapproche = piste.clientWidth < 768 ? 0.42 : 0;
     cartes.forEach((carte) => {
       const e = (carte.offsetLeft + carte.offsetWidth / 2 - centre) / pasCarte;
       const a = Math.min(1, Math.abs(e));
       const signe = Math.sign(e);
-      const serre = Math.abs(e) > 1 ? -signe * (Math.abs(e) - 1) * SERRE * pasCarte : 0;
+      const serre =
+        -signe * a * rapproche * pasCarte - (Math.abs(e) > 1 ? signe * (Math.abs(e) - 1) * SERRE * pasCarte : 0);
       carte.style.transform = `perspective(1200px) translateX(${serre.toFixed(1)}px) translateZ(${(-a * RECUL).toFixed(1)}px) rotateY(${(-signe * a * ANGLE).toFixed(2)}deg)`;
       carte.style.zIndex = String(100 - Math.round(Math.abs(e) * 10));
     });
