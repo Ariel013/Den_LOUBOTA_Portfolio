@@ -119,7 +119,7 @@ const ajustementFlyer = (projet: Projet) => (Math.abs(rapport(projet.image) - 0.
               <div class="defilant mt-14 grid gap-10 md:grid-cols-[minmax(0,26rem)_1fr] md:gap-16 lg:gap-24" data-defilant="pile">
                 <ul class="defilant-piste" data-piste>
                   {section.projets.map((projet, i) => (
-                    <li class="defilant-carte" data-carte>
+                    <li class:list={['defilant-carte', { 'est-dessus': i === 0 }]} data-carte>
                       <Oeuvre {...commun} projet={projet} numero={i + 1} cadre="aspect-[4/5] bg-encre" ajustement="contain" sizes="(min-width: 48rem) 26rem, 85vw" />
                     </li>
                   ))}
@@ -141,7 +141,7 @@ const ajustementFlyer = (projet: Projet) => (Math.abs(rapport(projet.image) - 0.
               <div class="defilant mt-10" data-defilant="eventail">
                 <ul class="defilant-piste" data-piste>
                   {section.projets.map((projet, i) => (
-                    <li class="defilant-carte" data-carte>
+                    <li class:list={['defilant-carte', { 'est-dessus': i === 0 }]} data-carte>
                       <Oeuvre {...commun} projet={projet} numero={i + 1} cadre="aspect-[4/5] bg-anthracite" ajustement={ajustementFlyer(projet)} sizes="(min-width: 48rem) 22rem, 70vw" />
                     </li>
                   ))}
