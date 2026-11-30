@@ -57,7 +57,8 @@ const schema = z.object({
     whatsapp: z.string().regex(/^\d{8,15}$/),
     email: z.email(),
     lieu: traduit,
-    reseaux: z.array(z.object({ nom: texte, url: z.url({ protocol: /^https$/ }) })),
+    /** CV à télécharger, servi depuis public/ (copié par « npm run images »). */
+    cv: z.string().regex(/^\/[a-z0-9-]+\.(jpg|pdf)$/),
   }),
   atouts: z.array(z.object({ icone, libelle: traduit })),
   aPropos: z.object({
@@ -117,6 +118,12 @@ const images = new Map<string, ImageMetadata>(
     module.default,
   ]),
 );
+
+/** Rapport largeur / hauteur d'une image du JSON, pour choisir son cadre. */
+export function rapport(chemin: string): number {
+  const { width, height } = image(chemin);
+  return width / height;
+}
 
 /** Résout un chemin d'image du JSON ; échoue au build si le fichier n'existe pas. */
 export function image(chemin: string): ImageMetadata {

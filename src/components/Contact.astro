@@ -4,6 +4,7 @@ import Mail from '@lucide/astro/icons/mail';
 import Phone from '@lucide/astro/icons/phone';
 import MapPin from '@lucide/astro/icons/map-pin';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Download from '@lucide/astro/icons/download';
 import { contenu, type Langue } from '../lib/contenu';
 import { interfaceEn } from '../i18n/interface';
 
@@ -48,6 +49,17 @@ const moitie = Math.ceil(domaines.length / 2);
             >
               <Mail size={20} aria-hidden="true" />
               {t.envoyerEmail}
+            </a>
+          </li>
+          <li>
+            <a
+              href={contact.cv}
+              download
+              hreflang="fr"
+              class="action flex items-center gap-3 rounded-full border border-creme/25 px-6 py-4 font-bold transition-colors hover:border-or hover:text-or-clair"
+            >
+              <Download size={20} aria-hidden="true" />
+              {t.telechargerCv}
             </a>
           </li>
         </ul>
