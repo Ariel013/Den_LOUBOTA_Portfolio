@@ -32,6 +32,11 @@ Carte des documents : `CLAUDE.md` (règles), `A-FAIRE.md` (hors code),
 
 ## 📓 Journal des sessions (plus récent en haut)
 
+### 2026-11-30 (nuit, fin) — Titres animés, PORTFOLIO réduit
+Titre d'accueil réduit d'environ 9 %. Grands titres : lettres qui basculent
+une à une hors de leur fente, puis deux lignes qui glissent en sens contraire
+au défilement. Texte lu d'un seul tenant par les lecteurs d'écran.
+
 ### 2026-11-30 (nuit, suite) — Packaging en vitrine 3D, gestes à deux doigts
 Packaging : le rayon plat devient une vitrine 3D (produit du centre de face,
 voisins de profil serrés derrière, reflet au sol), cartes de même format.
@@ -85,6 +90,12 @@ entière défilée 400 Ko ; JavaScript total 51 Ko compressé.
 Non vérifié : rendu sur un vrai téléphone, Safari/iOS, comportement en ligne.
 
 ## 🎓 Leçons apprises
+
+### Un clip-path laissé en place rogne l'ombre en carré (2026-11-30)
+Le portrait de l'accueil montrait des coins gris carrés sous ses angles arrondis.
+Cause : l'animation d'ouverture finissait sur un clip-path conservé ; l'ombre
+portée était découpée par lui. Règle : un clip-path d'animation est retiré à la
+fin (clearProps) ; l'arrondi reste porté par border-radius + overflow.
 
 ### Un script qui change la mise en page passe avant celui qui la mesure (2026-11-30)
 Les flyers en éventail restaient invisibles au défilement.
