@@ -62,17 +62,15 @@ if (reduit) {
       gsap.fromTo(lot, { autoAlpha: 0, y: 48 }, { autoAlpha: 1, y: 0, stagger: 0.09, overwrite: true }),
   });
 
-  // --- Œuvres : dévoilement par rideau --------------------------------------
-  ScrollTrigger.batch('[data-revele="oeuvre"]', {
-    start: 'top 92%',
-    once: true,
-    onEnter: (lot) =>
-      gsap.fromTo(
-        lot,
-        { autoAlpha: 1, clipPath: 'inset(0% 0% 100% 0%)', y: 30 },
-        { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 1.3, stagger: 0.1, clearProps: 'clipPath' },
-      ),
-  });
+  // --- Cartes et œuvres : elles se lèvent depuis la profondeur ---------------
+  // Même entrée 3D pour toutes les cartes du site (voir aussi relief.ts).
+  const leverCartes = (lot: Element[]) =>
+    gsap.fromTo(
+      lot,
+      { autoAlpha: 0, rotationX: 24, z: -120, y: 50, transformPerspective: 1000, transformOrigin: '50% 100%' },
+      { autoAlpha: 1, rotationX: 0, z: 0, y: 0, duration: 1.2, stagger: 0.08, overwrite: true },
+    );
+  ScrollTrigger.batch('[data-revele="carte"], [data-revele="oeuvre"]', { start: 'top 92%', once: true, onEnter: leverCartes });
 
   // --- Compteurs -------------------------------------------------------------
   gsap.utils.toArray<HTMLElement>('[data-compteur]').forEach((el) => {

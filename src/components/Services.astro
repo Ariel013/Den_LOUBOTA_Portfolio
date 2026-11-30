@@ -26,7 +26,8 @@ const { services, disponibilite } = contenu;
           const sombre = i % 2 === 1;
           return (
             <li
-              data-revele="bloc"
+              data-revele="carte"
+              data-carte3d
               class:list={[
                 'service group relative flex min-h-56 flex-col justify-between overflow-hidden rounded-3xl p-7 shadow-lg shadow-encre/10',
                 sombre ? 'bg-anthracite text-creme' : 'bg-or text-encre',
