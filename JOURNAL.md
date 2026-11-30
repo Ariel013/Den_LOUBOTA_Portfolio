@@ -32,6 +32,13 @@ Carte des documents : `CLAUDE.md` (règles), `A-FAIRE.md` (hors code),
 
 ## 📓 Journal des sessions (plus récent en haut)
 
+### 2026-11-30 (nuit, suite) — Packaging en vitrine 3D, gestes à deux doigts
+Packaging : le rayon plat devient une vitrine 3D (produit du centre de face,
+voisins de profil serrés derrière, reflet au sol), cartes de même format.
+Encart « Une marque qui donne faim » retiré du contenu, à la demande de Kevin.
+Affiches (pile) et flyers (éventail) : le pavé tactile à deux doigts les fait
+tourner, sans bloquer le défilement vertical de la page.
+
 ### 2026-11-30 (nuit) — Une seule 3D pour toutes les cartes
 Retour de Kevin : la 3D n'était pas homogène (anneau, rayon, cartes plates).
 Grammaire commune dans relief.ts : toutes les cartes (œuvres, services,
